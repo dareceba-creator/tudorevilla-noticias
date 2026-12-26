@@ -32,7 +32,7 @@ FEEDS = [
     (
         "Aragón",
         "Normativa y Vivienda",
-        '("comunidades de propietarios" OR "administradores de fincas" OR "ayudas rehabilitación" OR "vivienda") Aragón',
+        '("comunidades de propietarios" OR "administradores de fincas" OR "ayudas rehabilitación" OR "rehabilitación energética" OR "Ley de Propiedad Horizontal") Aragón',
     ),
     (
         "España",
@@ -50,7 +50,6 @@ RELEVANT_KEYWORDS = (
     "propiedad horizontal",
     "rehabilitación",
     "ascensor",
-    "vivienda",
     "alquiler",
     "turístic",
     "eficiencia energética",
@@ -59,11 +58,36 @@ RELEVANT_KEYWORDS = (
     "morosidad",
     "derrama",
     "junta",
-    "edificio",
-    "inmueble",
     "catastro",
     "ibi",
     "tasación",
+    "hipoteca",
+    "inmobiliari",
+)
+
+EXCLUDED_KEYWORDS = (
+    "muere",
+    "mueren",
+    "fallece",
+    "fallecen",
+    "muerto",
+    "asesinat",
+    "homicidio",
+    "crimen",
+    "detenido",
+    "detenida",
+    "detenidos",
+    "intoxicación",
+    "herido",
+    "herida",
+    "puñalada",
+    "agresión",
+    "tiroteo",
+    "atraco",
+    "suceso",
+    "cadáver",
+    "fútbol",
+    "real zaragoza",
 )
 
 
@@ -90,6 +114,8 @@ def fetch_rss(url: str) -> bytes:
 
 def is_relevant(title: str, summary: str) -> bool:
     haystack = f"{title} {summary}".lower()
+    if any(bad in haystack for bad in EXCLUDED_KEYWORDS):
+        return False
     return any(kw in haystack for kw in RELEVANT_KEYWORDS)
 
 
