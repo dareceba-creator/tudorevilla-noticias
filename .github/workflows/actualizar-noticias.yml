@@ -1,0 +1,35 @@
+name: Actualizar noticias del sector
+
+on:
+  schedule:
+    # Todos los días a las 07:00 UTC (08:00 en invierno / 09:00 en verano en España)
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Buscar y filtrar noticias relevantes
+        run: python3 scripts/actualizar_noticias.py
+
+      - name: Guardar cambios si hay noticias nuevas
+        run: |
+          git config user.name "Tudo-Revilla Bot"
+          git config user.email "bot@tudorevilla.com"
+          if ! git diff --quiet noticias.json 2>/dev/null || [ ! -f noticias.json ]; then
+            git add noticias.json
+            git commit -m "Actualización diaria de noticias del sector" || true
+            git push
+          fi

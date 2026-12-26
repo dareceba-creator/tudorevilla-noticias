@@ -1,0 +1,32 @@
+{
+  "actualizado": "Pendiente de primera ejecución automática",
+  "noticias": [
+    {
+      "ambito": "Zaragoza",
+      "categoria": "Ayudas y Comunidades",
+      "fecha": "26/12/2026",
+      "titulo": "Convocatorias municipales de ayudas para rehabilitación energética y accesibilidad en edificios de Zaragoza",
+      "resumen": "Información clave para comunidades de propietarios sobre plazos, requisitos técnicos y subvenciones compatibles para la mejora de fachadas, cubiertas y ascensores.",
+      "fuente": "Ayuntamiento de Zaragoza",
+      "url": "https://www.zaragoza.es"
+    },
+    {
+      "ambito": "Aragón",
+      "categoria": "Normativa y Vivienda",
+      "fecha": "26/12/2026",
+      "titulo": "Novedades en inspecciones técnicas y eficiencia energética para comunidades en Aragón",
+      "resumen": "Resumen práctico de las obligaciones vigentes en materia de mantenimiento de instalaciones térmicas, contadores individuales y certificados energéticos comunitarios.",
+      "fuente": "BOA / Aragón",
+      "url": "https://www.boa.aragon.es"
+    },
+    {
+      "ambito": "España",
+      "categoria": "Propiedad Horizontal",
+      "fecha": "26/12/2026",
+      "titulo": "Criterios actuales sobre acuerdos en juntas, viviendas de uso turístico y morosidad comunitaria",
+      "resumen": "Repaso a las últimas resoluciones y modificaciones de la Ley de Propiedad Horizontal que afectan directamente a la gestión diaria y mayorías en junta.",
+      "fuente": "BOE / CGCAFE",
+      "url": "https://www.boe.es"
+    }
+  ]
+}
