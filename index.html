@@ -4,23 +4,182 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tudó-Revilla, S.L. | Administración de Fincas en Zaragoza</title>
+  <meta name="description" content="Tudó-Revilla, S.L. Administración de Fincas en Zaragoza (Residencial Paraíso, 59-60). Más de 30 años de experiencia, trato personal, transparencia, peritaciones judiciales y gestión patrimonial." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Tudó-Revilla, S.L.",
+    "description": "Administración de Fincas, Peritos Judiciales Tasadores y Gestión de Patrimonio Inmobiliario en Zaragoza.",
+    "url": "https://www.tudorevilla.com",
+    "telephone": "+34976468186",
+    "email": "tr.tudorevilla@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Residencial Paraíso, 59-60 (interior)",
+      "addressLocality": "Zaragoza",
+      "postalCode": "50008",
+      "addressCountry": "ES"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "09:00", "closes": "13:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "16:30", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday"], "opens": "08:30", "closes": "14:00" }
+    ]
+  }
+  </script>
   <style>
+    :root {
+      --bg-ivory: #FAF8F4;
+      --bg-sand: #F2EDE4;
+      --navy: #14213D;
+      --navy-deep: #0E172C;
+      --crimson: #8B1E2B;
+      --bronze: #A6834E;
+      --bronze-light: #D8B884;
+      --ink: #1B2430;
+      --muted: #5A6577;
+      --border-soft: #E5DFD3;
+    }
+
+    /* REGLA CRÍTICA ANTI-BUG: overflow-x: clip (NUNCA hidden) para preservar position: sticky */
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: #FAF8F4;
-      color: #1B2430;
+      background-color: var(--bg-ivory);
+      color: var(--ink);
+      overflow-x: clip;
     }
     .font-serif-editorial {
       font-family: Georgia, "Times New Roman", Cambria, serif;
     }
+
+    /* Barra superior de progreso de lectura */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--bronze-light));
+      z-index: 70;
+      transition: width 0.08s linear;
+    }
+
+    /* Cursor magnético personalizado (solo escritorio con ratón fino) */
+    #customCursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: rgba(139, 30, 43, 0.88);
+      pointer-events: none;
+      z-index: 90;
+      transform: translate(-50%, -50%);
+      transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease, opacity 0.2s ease;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #FAF8F4;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(20, 33, 61, 0.25);
+    }
+    #customCursor.active-label {
+      width: 78px;
+      height: 78px;
+      background-color: rgba(20, 33, 61, 0.92);
+      border: 1px solid rgba(216, 184, 132, 0.7);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #customCursor { display: flex; }
+    }
+
+    /* Teatro de Scroll Cinematográfico (Hero) */
+    .hero-theatre {
+      position: relative;
+      height: 280vh;
+    }
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--navy-deep);
+    }
+
+    /* Botones magnéticos con barrido de brillo */
+    .btn-magnetic {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-magnetic::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+    .btn-magnetic:hover::after {
+      transform: translateX(120%);
+    }
+
+    /* Tarjetas interactivas 3D Tilt + foco radial */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(166, 131, 78, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .tilt-card:hover::before { opacity: 1; }
+    .tilt-card:hover {
+      box-shadow: 0 18px 38px -18px rgba(20, 33, 61, 0.22);
+    }
+
+    /* Animaciones de entrada al hacer scroll */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Marquee cinético */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 3rem;
+      will-change: transform;
+    }
+
+    /* Pasos del formulario y campos de alto contraste */
     .step-panel { display: none; }
-    .step-panel.active { display: block; animation: fadeIn 0.25s ease-out; }
+    .step-panel.active { display: block; animation: fadeIn 0.28s ease-out; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Campos del formulario con fondo oscuro y texto blanco/gris casi blanco de alto contraste */
     .budget-input {
       background-color: #14213D;
       color: #F8FAFC;
@@ -46,32 +205,49 @@
       border-color: #8B1E2B;
       font-weight: 600;
     }
+
+    /* Pestañas interactivas de gestión */
+    .profile-tab[data-active="true"] {
+      background-color: #14213D;
+      color: #FAF8F4;
+      border-color: #14213D;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-theatre { height: auto; }
+      .hero-sticky { position: relative; height: auto; min-height: 92vh; }
+      .reveal-up { opacity: 1; transform: none; transition: none; }
+      #customCursor { display: none !important; }
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-[#14213D] selection:text-[#FAF8F4]">
+<body class="antialiased selection:bg-[#14213D] selection:text-[#FAF8F4] pb-16 lg:pb-0">
+
+  <!-- Progreso de lectura y cursor magnético -->
+  <div id="scrollProgress"></div>
+  <div id="customCursor" aria-hidden="true"></div>
 
   <!-- Barra superior institucional -->
-  <div class="bg-[#14213D] text-[#E6E1D6] text-xs py-2.5 border-b border-[#24355B]">
+  <div class="bg-[#0E172C] text-[#E6E1D6] text-xs py-2.5 border-b border-[#24355B] relative z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
         <span>Residencial Paraíso, 59-60 (interior) · 50008 Zaragoza</span>
-        <span class="hidden sm:inline text-[#A6834E]">|</span>
-        <span>L–J: 9:00–13:00 y 16:30–19:00 · V: 8:30–14:00</span>
+        <span class="hidden md:inline text-[#A6834E]">|</span>
+        <span class="hidden sm:inline">L–J: 9:00–13:00 y 16:30–19:00 · V: 8:30–14:00</span>
       </div>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <a href="tel:976468186" class="hover:text-white transition">Tel. 976 468 186</a>
-        <a href="https://wa.me/34602528422" target="_blank" class="text-[#D8B884] hover:text-white transition font-medium">WhatsApp (solo mensajes): 602 528 422</a>
-        <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" class="bg-[#8B1E2B] text-white px-2.5 py-0.5 rounded hover:bg-[#A42535] transition font-medium">Incidencias: incidencias@tudorevilla.es</a>
+        <a href="tel:976468186" data-cursor="LLAMAR" class="hover:text-white transition">Tel. 976 468 186</a>
+        <a href="https://wa.me/34602528422" target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP" class="text-[#D8B884] hover:text-white transition font-medium">WhatsApp (solo mensajes): 602 528 422</a>
+        <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" data-cursor="INCIDENCIA" class="bg-[#8B1E2B] text-white px-2.5 py-0.5 rounded hover:bg-[#A42535] transition font-medium">Incidencias: incidencias@tudorevilla.es</a>
       </div>
     </div>
   </div>
 
   <!-- Navegación principal -->
-  <header class="sticky top-0 z-40 bg-[#FAF8F4]/95 backdrop-blur border-b border-[#E5DFD3]">
+  <header class="sticky top-0 z-50 bg-[#FAF8F4]/95 backdrop-blur-md border-b border-[#E5DFD3]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-      <a href="#inicio" class="flex items-center gap-3.5 group">
-        <!-- Emblema oficial estilizado Administrador de Fincas -->
-        <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-label="Emblema Administración de Fincas">
+      <a href="#inicio" class="flex items-center gap-3.5 group" data-cursor="INICIO">
+        <svg class="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" aria-label="Emblema Administración de Fincas">
           <g fill="#8B1E2B">
             <circle cx="28" cy="10" r="3.2"/><circle cx="36" cy="10" r="3.2"/>
             <circle cx="20" cy="18" r="3.2"/><circle cx="28" cy="18" r="3.2"/><circle cx="36" cy="18" r="3.2"/><circle cx="44" cy="18" r="3.2"/>
@@ -97,120 +273,137 @@
         <a href="#clientes" class="hover:text-[#14213D] transition">Clientes</a>
       </nav>
 
-      <a href="#presupuesto" class="inline-flex items-center justify-center bg-[#14213D] text-[#FAF8F4] text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 rounded hover:bg-[#1E325C] transition shadow-sm">
+      <a href="#presupuesto" data-cursor="PRECIO" class="btn-magnetic inline-flex items-center justify-center bg-[#14213D] text-[#FAF8F4] text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 rounded hover:bg-[#1E325C] shadow-sm">
         Solicite su presupuesto
       </a>
     </div>
   </header>
 
-  <!-- Hero Editorial -->
-  <section id="inicio" class="relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#8B1E2B] font-semibold">
-          <span class="w-8 h-[1px] bg-[#8B1E2B]"></span>
-          Administración de Fincas en Zaragoza
-        </div>
-        <h1 class="font-serif-editorial text-3xl sm:text-5xl lg:text-[52px] leading-[1.12] text-[#14213D] tracking-tight">
-          Experiencia, rigor y trato personal al servicio de su comunidad.
-        </h1>
-        <p class="text-base sm:text-lg text-[#4A5568] leading-relaxed max-w-2xl">
-          En <strong class="text-[#14213D] font-semibold">Tudó-Revilla, S.L.</strong> unimos décadas de trayectoria en la administración de comunidades en Zaragoza con una gestión clara, transparente y honesta para cada propietario.
-        </p>
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#presupuesto" class="inline-flex items-center gap-2 bg-[#8B1E2B] text-white px-6 py-3.5 rounded text-sm font-medium hover:bg-[#721722] transition shadow-sm">
-            Solicite su presupuesto aquí
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="#clientes" class="inline-flex items-center gap-2 border border-[#14213D] text-[#14213D] px-6 py-3.5 rounded text-sm font-medium hover:bg-[#14213D] hover:text-white transition">
-            Atención a clientes actuales
-          </a>
+  <!-- HERO CINEMATOGRÁFICO CONTROLADO POR SCROLL (3 ACTOS · 60 FPS CANVAS · LISTO PARA VÍDEO/FRAMES) -->
+  <section id="inicio" class="hero-theatre">
+    <div class="hero-sticky flex items-center">
+      <!-- Lienzo animado por scroll (y preparado para vídeo/frames reales del despacho) -->
+      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full"></canvas>
+      <!-- Capa de vídeo opcional (se activa automáticamente cuando se añade MEDIA_CONFIG.heroVideoUrl) -->
+      <video id="heroVideo" class="hidden absolute inset-0 w-full h-full object-cover opacity-55" muted playsinline preload="auto"></video>
+      <!-- Veladura cinematográfica para garantizar lectura perfecta -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0E172C]/92 via-[#14213D]/78 to-[#14213D]/45 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full py-12 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-6 text-[#FAF8F4]">
+          <div class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#D8B884] font-semibold">
+            <span class="w-8 h-[1px] bg-[#D8B884]"></span>
+            <span id="heroActLabel">01 / 03 · Administración de Fincas en Zaragoza</span>
+          </div>
+
+          <h1 id="heroHeadline" class="font-serif-editorial text-3xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight text-white transition-opacity duration-300">
+            Experiencia, rigor y trato personal al servicio de su comunidad.
+          </h1>
+
+          <p id="heroSubcopy" class="text-sm sm:text-lg text-[#D8DFEA] leading-relaxed max-w-2xl transition-opacity duration-300">
+            En <strong class="text-white font-semibold">Tudó-Revilla, S.L.</strong> unimos décadas de trayectoria en Zaragoza con una gestión clara, transparente y honesta desde Residencial Paraíso.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#presupuesto" data-cursor="PRECIO" class="btn-magnetic inline-flex items-center gap-2 bg-[#8B1E2B] text-white px-6 py-3.5 rounded text-sm font-semibold hover:bg-[#A42535] shadow-lg">
+              Solicite su presupuesto aquí
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#clientes" data-cursor="CLIENTES" class="btn-magnetic inline-flex items-center gap-2 border border-[#D8B884]/60 text-[#FAF8F4] px-6 py-3.5 rounded text-sm font-medium hover:bg-white/10">
+              Atención a clientes actuales
+            </a>
+          </div>
+
+          <!-- Aviso inmediato para clientes con incidencias -->
+          <div class="bg-[#14213D]/85 backdrop-blur-md border-l-4 border-[#8B1E2B] border-y border-r border-white/15 rounded-r-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 max-w-2xl">
+            <div class="text-xs sm:text-sm text-[#E2E8F0]">
+              <div class="font-semibold text-white">¿Es usted cliente y necesita comunicar una incidencia?</div>
+              <div class="mt-0.5 text-xs text-[#CBD5E1]">Escríbanos directamente indicando su comunidad y el motivo de la incidencia.</div>
+            </div>
+            <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" data-cursor="INCIDENCIA" class="btn-magnetic shrink-0 inline-flex items-center justify-center bg-[#D8B884] text-[#0E172C] text-xs font-bold px-4 py-2.5 rounded hover:bg-[#E7CFA5]">
+              incidencias@tudorevilla.es
+            </a>
+          </div>
         </div>
 
-        <!-- Aviso visible de comunicación rápida de incidencias para clientes -->
-        <div class="bg-[#FDF9F8] border-l-4 border-[#8B1E2B] border-y border-r border-y-[#E5DFD3] border-r-[#E5DFD3] rounded-r-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="text-xs sm:text-sm text-[#344054]">
-            <div class="font-semibold text-[#14213D]">¿Es usted cliente y necesita comunicar una incidencia?</div>
-            <div class="mt-0.5 text-xs text-[#5A6577]">Escríbanos directamente a nuestro correo exclusivo de incidencias indicando su comunidad y lo ocurrido.</div>
+        <!-- HUD lateral clicable de los 3 actos del scroll -->
+        <div class="hidden lg:flex lg:col-span-4 flex-col items-end justify-center space-y-4">
+          <div class="bg-[#0E172C]/75 backdrop-blur-md border border-white/15 rounded-lg p-5 w-72 space-y-3 text-left">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-[#D8B884] font-semibold">
+              <span>Recorrido interactivo</span>
+              <span id="heroPercent">0%</span>
+            </div>
+            <button type="button" onclick="scrollToHeroAct(0)" class="hero-hud-btn w-full text-left p-2.5 rounded border border-[#D8B884]/50 bg-white/10 transition" data-act="0">
+              <div class="text-[11px] font-mono text-[#D8B884]">01 · ORIGEN Y SOLVENCIA</div>
+              <div class="text-xs text-white font-medium mt-0.5">Residencial Paraíso, Zaragoza</div>
+            </button>
+            <button type="button" onclick="scrollToHeroAct(1)" class="hero-hud-btn w-full text-left p-2.5 rounded border border-white/10 hover:bg-white/5 transition" data-act="1">
+              <div class="text-[11px] font-mono text-[#94A3B8]">02 · GESTIÓN TRANSPARENTE</div>
+              <div class="text-xs text-[#CBD5E1] font-medium mt-0.5">Cuentas claras y control técnico</div>
+            </button>
+            <button type="button" onclick="scrollToHeroAct(2)" class="hero-hud-btn w-full text-left p-2.5 rounded border border-white/10 hover:bg-white/5 transition" data-act="2">
+              <div class="text-[11px] font-mono text-[#94A3B8]">03 · TRATO PERSONAL</div>
+              <div class="text-xs text-[#CBD5E1] font-medium mt-0.5">Equipo propio en el centro</div>
+            </button>
+            <div class="text-[10px] text-[#94A3B8] pt-1 border-t border-white/10">
+              Deslice hacia abajo para avanzar la escena · Preparado para sus fotos o vídeo del despacho
+            </div>
           </div>
-          <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" class="shrink-0 inline-flex items-center justify-center bg-[#14213D] text-[#FAF8F4] text-xs font-semibold px-4 py-2.5 rounded hover:bg-[#8B1E2B] transition">
-            incidencias@tudorevilla.es
-          </a>
-        </div>
-        <div class="pt-4 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs text-[#5A6577] border-t border-[#E5DFD3]">
-          <span><strong class="text-[#14213D]">+30 años</strong> de experiencia en el sector</span>
-          <span><strong class="text-[#14213D]">Sociedad constituida en 2005</strong></span>
-          <span><strong class="text-[#14213D]">Peritos Judiciales</strong> Tasadores Inmobiliarios</span>
         </div>
       </div>
 
-      <!-- Marco visual de fotografía del despacho / Residencial Paraíso -->
-      <div class="lg:col-span-5">
-        <div class="relative bg-[#14213D] rounded-lg p-3 shadow-xl">
-          <div class="aspect-[4/5] rounded bg-gradient-to-b from-[#EDE7DB] via-[#DDD3C1] to-[#C8BAA2] relative overflow-hidden flex flex-col justify-between p-6">
-            <svg class="absolute inset-0 w-full h-full opacity-85" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#D7E0EC"/>
-                  <stop offset="100%" stop-color="#F4EFE6"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="500" fill="url(#skyA)"/>
-              <rect x="45" y="75" width="310" height="425" fill="#EFE9DE" stroke="#B6A891" stroke-width="1.5"/>
-              <rect x="35" y="65" width="330" height="16" fill="#14213D"/>
-              <g fill="#2C3E5D" opacity="0.88">
-                <rect x="75" y="110" width="52" height="72"/><rect x="174" y="110" width="52" height="72"/><rect x="273" y="110" width="52" height="72"/>
-                <rect x="75" y="210" width="52" height="72"/><rect x="174" y="210" width="52" height="72"/><rect x="273" y="210" width="52" height="72"/>
-                <rect x="75" y="310" width="52" height="72"/><rect x="174" y="310" width="52" height="72"/><rect x="273" y="310" width="52" height="72"/>
-              </g>
-              <g stroke="#A6834E" stroke-width="2">
-                <line x1="68" y1="184" x2="134" y2="184"/><line x1="167" y1="184" x2="233" y2="184"/><line x1="266" y1="184" x2="332" y2="184"/>
-                <line x1="68" y1="284" x2="134" y2="284"/><line x1="167" y1="284" x2="233" y2="284"/><line x1="266" y1="284" x2="332" y2="284"/>
-                <line x1="68" y1="384" x2="134" y2="384"/><line x1="167" y1="384" x2="233" y2="384"/><line x1="266" y1="384" x2="332" y2="384"/>
-              </g>
-              <rect x="155" y="410" width="90" height="90" fill="#14213D"/>
-              <rect x="167" y="422" width="66" height="78" fill="#A6834E" opacity="0.3"/>
-            </svg>
-            <div class="relative z-10 self-end bg-[#14213D]/90 text-[#FAF8F4] text-[11px] uppercase tracking-widest px-3 py-1.5 rounded">
-              Foto de prueba · Sustituir por foto del despacho
-            </div>
-            <div class="relative z-10 bg-[#FAF8F4]/95 backdrop-blur p-4 rounded border border-[#E5DFD3]">
-              <div class="text-[11px] uppercase tracking-widest text-[#8B1E2B] font-semibold">Despacho en Zaragoza</div>
-              <div class="font-serif-editorial text-lg text-[#14213D] mt-0.5">Residencial Paraíso, 59-60</div>
-              <div class="text-xs text-[#5A6577] mt-1">Atención presencial y personalizada en el centro de Zaragoza.</div>
-            </div>
-          </div>
-        </div>
+      <!-- Indicador inferior de scroll -->
+      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#D8B884]/90 pointer-events-none">
+        <span>Deslice para explorar</span>
+        <div class="w-[1px] h-6 bg-gradient-to-b from-[#D8B884] to-transparent"></div>
       </div>
     </div>
   </section>
 
-  <!-- Banda de cifras y valores -->
-  <section class="bg-[#14213D] text-[#FAF8F4] py-12">
+  <!-- Marquee cinético reactivo a la velocidad del scroll -->
+  <div class="bg-[#14213D] text-[#D8B884] py-4 border-y border-[#24355B] overflow-hidden select-none">
+    <div id="marqueeTrack" class="marquee-track text-xs sm:text-sm uppercase tracking-[0.22em] font-medium">
+      <span>Administración de Fincas en Zaragoza</span><span>◆</span>
+      <span>Trato Personal y Directo</span><span>◆</span>
+      <span>Transparencia y Honestidad</span><span>◆</span>
+      <span>Peritos Judiciales Tasadores</span><span>◆</span>
+      <span>Gestión de Patrimonio Inmobiliario</span><span>◆</span>
+      <span>Residencial Paraíso, 59-60</span><span>◆</span>
+      <span>Administración de Fincas en Zaragoza</span><span>◆</span>
+      <span>Trato Personal y Directo</span><span>◆</span>
+      <span>Transparencia y Honestidad</span><span>◆</span>
+      <span>Peritos Judiciales Tasadores</span><span>◆</span>
+      <span>Gestión de Patrimonio Inmobiliario</span><span>◆</span>
+      <span>Residencial Paraíso, 59-60</span><span>◆</span>
+    </div>
+  </div>
+
+  <!-- Banda de cifras con contadores animados -->
+  <section class="bg-[#0E172C] text-[#FAF8F4] py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-8">
-      <div>
-        <div class="font-serif-editorial text-3xl sm:text-4xl text-[#D8B884]">+30 años</div>
+      <div class="reveal-up">
+        <div class="font-serif-editorial text-3xl sm:text-4xl text-[#D8B884]">+<span class="count-up" data-target="30">0</span> años</div>
         <div class="text-xs sm:text-sm text-[#CBD5E1] mt-1">De experiencia en administración de fincas</div>
       </div>
-      <div>
-        <div class="font-serif-editorial text-3xl sm:text-4xl text-[#D8B884]">2005</div>
+      <div class="reveal-up">
+        <div class="font-serif-editorial text-3xl sm:text-4xl text-[#D8B884]"><span class="count-up" data-target="2005">0</span></div>
         <div class="text-xs sm:text-sm text-[#CBD5E1] mt-1">Constitución de la sociedad Tudó-Revilla, S.L.</div>
       </div>
-      <div>
-        <div class="font-serif-editorial text-3xl sm:text-4xl text-[#D8B884]">Zaragoza</div>
-        <div class="text-xs sm:text-sm text-[#CBD5E1] mt-1">Despacho en Residencial Paraíso, Local 59-60</div>
+      <div class="reveal-up">
+        <div class="font-serif-editorial text-3xl sm:text-4xl text-[#D8B884]"><span class="count-up" data-target="7">0</span> personas</div>
+        <div class="text-xs sm:text-sm text-[#CBD5E1] mt-1">Equipo propio en Residencial Paraíso</div>
       </div>
-      <div>
-        <div class="font-serif-editorial text-3xl sm:text-4xl text-[#D8B884]">100 %</div>
+      <div class="reveal-up">
+        <div class="font-serif-editorial text-3xl sm:text-4xl text-[#D8B884]"><span class="count-up" data-target="100">0</span> %</div>
         <div class="text-xs sm:text-sm text-[#CBD5E1] mt-1">Transparencia, honestidad y trato personal</div>
       </div>
     </div>
   </section>
 
-  <!-- Nuestra Historia -->
+  <!-- Nuestra Historia + Escena viva del Despacho (Canvas 60 FPS / Vídeo listo) -->
   <section id="historia" class="py-16 sm:py-24 border-b border-[#E5DFD3]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-start">
-      <div class="lg:col-span-5 space-y-4">
+      <div class="lg:col-span-5 space-y-5 reveal-up">
         <div class="text-xs uppercase tracking-[0.18em] text-[#8B1E2B] font-semibold">Nuestra Historia</div>
         <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#14213D] leading-tight">
           Una trayectoria consolidada sobre la confianza de nuestros clientes.
@@ -218,16 +411,23 @@
         <p class="text-sm sm:text-base text-[#4A5568] leading-relaxed">
           La administración de una comunidad exige solvencia técnica, cercanía ante cada incidencia y una gestión económica absolutamente clara. Ese ha sido nuestro compromiso desde los orígenes del despacho.
         </p>
-        <!-- Espacio foto interior del despacho -->
-        <div class="mt-6 rounded-lg border border-[#E5DFD3] bg-[#F2EDE4] p-6">
-          <div class="text-[11px] uppercase tracking-widest text-[#8B1E2B] font-semibold">Espacio reservado</div>
-          <div class="font-serif-editorial text-lg text-[#14213D] mt-1">Fotografía interior del despacho</div>
-          <p class="text-xs text-[#5A6577] mt-1">Aquí integraremos sus fotografías reales de las oficinas en Residencial Paraíso (recepción y sala de juntas).</p>
+
+        <!-- Escena viva en Canvas (pausada fuera de pantalla) preparada para fotos/vídeo del despacho -->
+        <div class="relative rounded-xl overflow-hidden border border-[#D4CDBE] shadow-lg bg-[#14213D] group" data-cursor="VER">
+          <canvas id="officeCanvas" class="w-full h-64 block"></canvas>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0E172C]/85 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute top-3 right-3 bg-[#0E172C]/80 text-[#D8B884] text-[10px] uppercase tracking-widest px-2.5 py-1 rounded backdrop-blur">
+            Escena animada · Lista para sus fotos/vídeo
+          </div>
+          <div class="absolute bottom-3 left-4 right-4 text-white">
+            <div class="font-serif-editorial text-base">Despacho en Residencial Paraíso, 59-60</div>
+            <div class="text-[11px] text-[#CBD5E1]">Cuando nos envíe las fotos o vídeos del despacho, se animarán automáticamente aquí.</div>
+          </div>
         </div>
       </div>
 
-      <div class="lg:col-span-7 space-y-6">
-        <div class="bg-white border border-[#E5DFD3] rounded-lg p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="lg:col-span-7 space-y-6 reveal-up">
+        <div class="bg-white border border-[#E5DFD3] rounded-xl p-6 sm:p-8 shadow-sm space-y-6">
           <div class="flex gap-5">
             <div class="shrink-0 w-20 text-xs font-semibold uppercase tracking-wider text-[#A6834E] pt-1">Orígenes<br/><span class="text-[#8B1E2B]">Fundación</span></div>
             <div class="border-l border-[#E5DFD3] pl-5">
@@ -252,11 +452,11 @@
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
-          <div class="bg-white border border-[#E5DFD3] rounded-lg p-5">
+          <div class="tilt-card bg-white border border-[#E5DFD3] rounded-xl p-5">
             <div class="font-serif-editorial text-base text-[#14213D] font-semibold">Trato personal</div>
             <p class="text-xs text-[#4A5568] mt-1 leading-relaxed">Atención directa por profesionales que conocen su finca por su nombre, no mediante centralitas impersonales.</p>
           </div>
-          <div class="bg-white border border-[#E5DFD3] rounded-lg p-5">
+          <div class="tilt-card bg-white border border-[#E5DFD3] rounded-xl p-5">
             <div class="font-serif-editorial text-base text-[#14213D] font-semibold">Transparencia y honestidad</div>
             <p class="text-xs text-[#4A5568] mt-1 leading-relaxed">Cuentas claras, presupuestos comparados y gestión rigurosa orientada únicamente al interés de su comunidad.</p>
           </div>
@@ -265,39 +465,61 @@
     </div>
   </section>
 
-  <!-- Servicios de Administración de Fincas -->
+  <!-- Servicios + Explorador Interactivo por Perfil -->
   <section id="servicios" class="py-16 sm:py-24 bg-[#F4F0E8]/70 border-b border-[#E5DFD3]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-12">
-        <div class="text-xs uppercase tracking-[0.18em] text-[#8B1E2B] font-semibold">Servicios</div>
-        <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#14213D] mt-2">
-          Gestión integral para comunidades de propietarios.
-        </h2>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-up">
+        <div class="max-w-2xl">
+          <div class="text-xs uppercase tracking-[0.18em] text-[#8B1E2B] font-semibold">Servicios</div>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#14213D] mt-2">
+            Gestión integral para comunidades de propietarios.
+          </h2>
+        </div>
+        <a href="#presupuesto" data-cursor="PRECIO" class="text-xs font-semibold uppercase tracking-wider text-[#8B1E2B] hover:text-[#14213D] transition">
+          Solicitar presupuesto personalizado →
+        </a>
       </div>
+
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white border border-[#E5DFD3] rounded-lg p-7">
+        <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl p-7">
           <div class="text-xs font-semibold text-[#A6834E] uppercase tracking-widest">01 · Contabilidad</div>
           <h3 class="font-serif-editorial text-xl text-[#14213D] mt-2">Gestión Económica y Contable</h3>
           <p class="text-sm text-[#4A5568] mt-3 leading-relaxed">Elaboración de presupuestos anuales, liquidación de cuentas claras, control de morosidad y optimización de contratos de suministros y mantenimiento.</p>
         </div>
-        <div class="bg-white border border-[#E5DFD3] rounded-lg p-7">
+        <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl p-7">
           <div class="text-xs font-semibold text-[#A6834E] uppercase tracking-widest">02 · Secretaría</div>
           <h3 class="font-serif-editorial text-xl text-[#14213D] mt-2">Juntas y Asesoramiento Legal</h3>
           <p class="text-sm text-[#4A5568] mt-3 leading-relaxed">Convocatoria y asistencia a juntas ordinarias y extraordinarias, redacción de actas, custodia documental y cumplimiento de la Ley de Propiedad Horizontal.</p>
         </div>
-        <div class="bg-white border border-[#E5DFD3] rounded-lg p-7">
+        <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl p-7">
           <div class="text-xs font-semibold text-[#A6834E] uppercase tracking-widest">03 · Conservación</div>
           <h3 class="font-serif-editorial text-xl text-[#14213D] mt-2">Incidencias y Mantenimiento</h3>
-          <p class="text-sm text-[#4A5568] mt-3 leading-relaxed">Seguimiento ágil de averías, siniestros con aseguradoras, obras de conservación y coordinación con industriales de confianza en Zaragoza. Para clientes actuales, canal dedicado en <a href="mailto:incidencias@tudorevilla.es" class="text-[#8B1E2B] font-medium hover:underline">incidencias@tudorevilla.es</a>.</p>
+          <p class="text-sm text-[#4A5568] mt-3 leading-relaxed">Seguimiento ágil de averías, siniestros con aseguradoras, obras de conservación y coordinación con industriales de confianza en Zaragoza. Canal dedicado para clientes en <a href="mailto:incidencias@tudorevilla.es" class="text-[#8B1E2B] font-medium hover:underline">incidencias@tudorevilla.es</a>.</p>
         </div>
+      </div>
+
+      <!-- Módulo interactivo: Cómo le ayudamos según su necesidad -->
+      <div class="reveal-up bg-white border border-[#E5DFD3] rounded-xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5DFD3]">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.16em] text-[#8B1E2B] font-semibold">Explorador de gestión</div>
+            <h3 class="font-serif-editorial text-xl text-[#14213D] mt-0.5">¿Cómo trabajamos en el día a día de su comunidad?</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="profile-tab text-xs font-medium px-4 py-2 rounded border border-[#D4CDBE] transition" data-active="true" onclick="switchProfile('presidente', this)">Para Presidentes</button>
+            <button type="button" class="profile-tab text-xs font-medium px-4 py-2 rounded border border-[#D4CDBE] transition" data-active="false" onclick="switchProfile('vecino', this)">Para Propietarios</button>
+            <button type="button" class="profile-tab text-xs font-medium px-4 py-2 rounded border border-[#D4CDBE] transition" data-active="false" onclick="switchProfile('cambio', this)">Cambio de Administrador</button>
+          </div>
+        </div>
+        <div id="profileContent" class="pt-6 grid md:grid-cols-3 gap-6 text-sm text-[#4A5568]"></div>
       </div>
     </div>
   </section>
 
-  <!-- Bloque Especial: Otros Servicios (Peritaciones Judiciales, Patrimonio y Servicios Inmobiliarios) -->
+  <!-- Bloque Especial: Otros Servicios -->
   <section id="patrimonio" class="py-16 sm:py-24 bg-[#14213D] text-[#FAF8F4]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-5">
+      <div class="lg:col-span-7 space-y-5 reveal-up">
         <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#D8B884] font-semibold">
           <span class="w-8 h-[1px] bg-[#D8B884]"></span>
           Otros Servicios
@@ -323,14 +545,14 @@
           </li>
         </ul>
       </div>
-      <div class="lg:col-span-5">
-        <div class="bg-[#1C2D52] border border-[#2F4675] rounded-lg p-7 space-y-5">
+      <div class="lg:col-span-5 reveal-up">
+        <div class="tilt-card bg-[#1C2D52] border border-[#2F4675] rounded-xl p-7 space-y-5">
           <div class="text-xs uppercase tracking-widest text-[#D8B884] font-semibold">División Inmobiliaria</div>
           <h3 class="font-serif-editorial text-2xl text-white">¿Desea vender o valorar un inmueble en Zaragoza?</h3>
           <p class="text-sm text-[#CBD5E1] leading-relaxed">
             Acceda a nuestra división dedicada a servicios inmobiliarios y compraventa de viviendas, o solicite directamente una consulta privada con nuestro equipo.
           </p>
-          <a href="#clientes" class="inline-flex items-center justify-center w-full bg-[#D8B884] text-[#14213D] font-semibold text-sm px-5 py-3 rounded hover:bg-[#E5CBA0] transition">
+          <a href="#clientes" data-cursor="VER" class="btn-magnetic inline-flex items-center justify-center w-full bg-[#D8B884] text-[#14213D] font-semibold text-sm px-5 py-3.5 rounded hover:bg-[#E5CBA0]">
             Ir a Servicios Inmobiliarios →
           </a>
           <p class="text-[11px] text-[#94A3B8] text-center">Enlace preparado para conectar con su web inmobiliaria independiente.</p>
@@ -342,7 +564,7 @@
   <!-- Equipo del Despacho (ÚNICO lugar con los números de colegiado) -->
   <section id="equipo" class="py-16 sm:py-24 border-b border-[#E5DFD3]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-12 reveal-up">
         <div class="max-w-2xl">
           <div class="text-xs uppercase tracking-[0.18em] text-[#8B1E2B] font-semibold">Nuestro Equipo</div>
           <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#14213D] mt-2">
@@ -350,7 +572,7 @@
           </h2>
         </div>
         <span class="text-xs text-[#5A6577] bg-[#F2EDE4] border border-[#E5DFD3] px-3 py-1.5 rounded">
-          Espacios preparados para sus fotografías reales
+          Tarjetas preparadas para animar sus retratos reales
         </span>
       </div>
 
@@ -358,30 +580,30 @@
       <div class="mb-10">
         <h3 class="text-xs uppercase tracking-[0.16em] text-[#8B1E2B] font-semibold pb-3 border-b border-[#E5DFD3] mb-6">Administradores de Fincas</h3>
         <div class="grid sm:grid-cols-3 gap-6">
-          <div class="bg-white border border-[#E5DFD3] rounded-lg overflow-hidden">
-            <div class="aspect-[4/3] bg-[#EAE4D9] flex flex-col items-center justify-center p-4 text-center">
-              <div class="w-16 h-16 rounded-full bg-[#14213D] text-[#FAF8F4] font-serif-editorial text-xl flex items-center justify-center">AT</div>
-              <span class="text-[11px] text-[#5A6577] mt-3 uppercase tracking-wider">Foto de prueba</span>
+          <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl overflow-hidden group" data-cursor="EQUIPO">
+            <div class="aspect-[4/3] bg-gradient-to-br from-[#EAE4D9] to-[#DDD5C7] flex flex-col items-center justify-center p-4 text-center overflow-hidden relative" data-team-slot="alfredo">
+              <div class="w-16 h-16 rounded-full bg-[#14213D] text-[#FAF8F4] font-serif-editorial text-xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110">AT</div>
+              <span class="text-[11px] text-[#5A6577] mt-3 uppercase tracking-wider">Foto real pendiente</span>
             </div>
             <div class="p-5">
               <div class="font-serif-editorial text-lg text-[#14213D]">Alfredo Tudó</div>
               <div class="text-xs text-[#8B1E2B] font-medium mt-0.5">Administrador de Fincas · Colegiado Nº 17.633</div>
             </div>
           </div>
-          <div class="bg-white border border-[#E5DFD3] rounded-lg overflow-hidden">
-            <div class="aspect-[4/3] bg-[#EAE4D9] flex flex-col items-center justify-center p-4 text-center">
-              <div class="w-16 h-16 rounded-full bg-[#14213D] text-[#FAF8F4] font-serif-editorial text-xl flex items-center justify-center">DR</div>
-              <span class="text-[11px] text-[#5A6577] mt-3 uppercase tracking-wider">Foto de prueba</span>
+          <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl overflow-hidden group" data-cursor="EQUIPO">
+            <div class="aspect-[4/3] bg-gradient-to-br from-[#EAE4D9] to-[#DDD5C7] flex flex-col items-center justify-center p-4 text-center overflow-hidden relative" data-team-slot="david">
+              <div class="w-16 h-16 rounded-full bg-[#14213D] text-[#FAF8F4] font-serif-editorial text-xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110">DR</div>
+              <span class="text-[11px] text-[#5A6577] mt-3 uppercase tracking-wider">Foto real pendiente</span>
             </div>
             <div class="p-5">
               <div class="font-serif-editorial text-lg text-[#14213D]">David Revilla</div>
               <div class="text-xs text-[#8B1E2B] font-medium mt-0.5">Administrador de Fincas · Colegiado Nº 33.772</div>
             </div>
           </div>
-          <div class="bg-white border border-[#E5DFD3] rounded-lg overflow-hidden">
-            <div class="aspect-[4/3] bg-[#EAE4D9] flex flex-col items-center justify-center p-4 text-center">
-              <div class="w-16 h-16 rounded-full bg-[#14213D] text-[#FAF8F4] font-serif-editorial text-xl flex items-center justify-center">PR</div>
-              <span class="text-[11px] text-[#5A6577] mt-3 uppercase tracking-wider">Foto de prueba</span>
+          <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl overflow-hidden group" data-cursor="EQUIPO">
+            <div class="aspect-[4/3] bg-gradient-to-br from-[#EAE4D9] to-[#DDD5C7] flex flex-col items-center justify-center p-4 text-center overflow-hidden relative" data-team-slot="pablo">
+              <div class="w-16 h-16 rounded-full bg-[#14213D] text-[#FAF8F4] font-serif-editorial text-xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110">PR</div>
+              <span class="text-[11px] text-[#5A6577] mt-3 uppercase tracking-wider">Foto real pendiente</span>
             </div>
             <div class="p-5">
               <div class="font-serif-editorial text-lg text-[#14213D]">Pablo David Revilla</div>
@@ -396,20 +618,20 @@
         <div>
           <h3 class="text-xs uppercase tracking-[0.16em] text-[#8B1E2B] font-semibold pb-3 border-b border-[#E5DFD3] mb-6">Departamento de Contabilidad</h3>
           <div class="grid sm:grid-cols-2 gap-6">
-            <div class="bg-white border border-[#E5DFD3] rounded-lg overflow-hidden">
-              <div class="aspect-[4/3] bg-[#EFEBE3] flex flex-col items-center justify-center p-4">
-                <div class="w-14 h-14 rounded-full bg-[#2C3E5D] text-[#FAF8F4] font-serif-editorial text-lg flex items-center justify-center">SC</div>
-                <span class="text-[11px] text-[#5A6577] mt-2.5 uppercase tracking-wider">Foto de prueba</span>
+            <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl overflow-hidden group" data-cursor="EQUIPO">
+              <div class="aspect-[4/3] bg-[#EFEBE3] flex flex-col items-center justify-center p-4" data-team-slot="sofia">
+                <div class="w-14 h-14 rounded-full bg-[#2C3E5D] text-[#FAF8F4] font-serif-editorial text-lg flex items-center justify-center transition-transform duration-500 group-hover:scale-110">SC</div>
+                <span class="text-[11px] text-[#5A6577] mt-2.5 uppercase tracking-wider">Foto real pendiente</span>
               </div>
               <div class="p-4">
                 <div class="font-serif-editorial text-base text-[#14213D]">Sofía Centenero</div>
                 <div class="text-xs text-[#5A6577] mt-0.5">Contabilidad</div>
               </div>
             </div>
-            <div class="bg-white border border-[#E5DFD3] rounded-lg overflow-hidden">
-              <div class="aspect-[4/3] bg-[#EFEBE3] flex flex-col items-center justify-center p-4">
-                <div class="w-14 h-14 rounded-full bg-[#2C3E5D] text-[#FAF8F4] font-serif-editorial text-lg flex items-center justify-center">IS</div>
-                <span class="text-[11px] text-[#5A6577] mt-2.5 uppercase tracking-wider">Foto de prueba</span>
+            <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl overflow-hidden group" data-cursor="EQUIPO">
+              <div class="aspect-[4/3] bg-[#EFEBE3] flex flex-col items-center justify-center p-4" data-team-slot="israel">
+                <div class="w-14 h-14 rounded-full bg-[#2C3E5D] text-[#FAF8F4] font-serif-editorial text-lg flex items-center justify-center transition-transform duration-500 group-hover:scale-110">IS</div>
+                <span class="text-[11px] text-[#5A6577] mt-2.5 uppercase tracking-wider">Foto real pendiente</span>
               </div>
               <div class="p-4">
                 <div class="font-serif-editorial text-base text-[#14213D]">Israel Schachter</div>
@@ -422,20 +644,20 @@
         <div>
           <h3 class="text-xs uppercase tracking-[0.16em] text-[#8B1E2B] font-semibold pb-3 border-b border-[#E5DFD3] mb-6">Departamento de Atención al Cliente</h3>
           <div class="grid sm:grid-cols-2 gap-6">
-            <div class="bg-white border border-[#E5DFD3] rounded-lg overflow-hidden">
-              <div class="aspect-[4/3] bg-[#EFEBE3] flex flex-col items-center justify-center p-4">
-                <div class="w-14 h-14 rounded-full bg-[#8B1E2B] text-[#FAF8F4] font-serif-editorial text-lg flex items-center justify-center">DM</div>
-                <span class="text-[11px] text-[#5A6577] mt-2.5 uppercase tracking-wider">Foto de prueba</span>
+            <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl overflow-hidden group" data-cursor="EQUIPO">
+              <div class="aspect-[4/3] bg-[#EFEBE3] flex flex-col items-center justify-center p-4" data-team-slot="daniel">
+                <div class="w-14 h-14 rounded-full bg-[#8B1E2B] text-[#FAF8F4] font-serif-editorial text-lg flex items-center justify-center transition-transform duration-500 group-hover:scale-110">DM</div>
+                <span class="text-[11px] text-[#5A6577] mt-2.5 uppercase tracking-wider">Foto real pendiente</span>
               </div>
               <div class="p-4">
                 <div class="font-serif-editorial text-base text-[#14213D]">Daniel Millán</div>
                 <div class="text-xs text-[#5A6577] mt-0.5">Atención al Cliente</div>
               </div>
             </div>
-            <div class="bg-white border border-[#E5DFD3] rounded-lg overflow-hidden">
-              <div class="aspect-[4/3] bg-[#EFEBE3] flex flex-col items-center justify-center p-4">
-                <div class="w-14 h-14 rounded-full bg-[#8B1E2B] text-[#FAF8F4] font-serif-editorial text-lg flex items-center justify-center">PM</div>
-                <span class="text-[11px] text-[#5A6577] mt-2.5 uppercase tracking-wider">Foto de prueba</span>
+            <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl overflow-hidden group" data-cursor="EQUIPO">
+              <div class="aspect-[4/3] bg-[#EFEBE3] flex flex-col items-center justify-center p-4" data-team-slot="pilar">
+                <div class="w-14 h-14 rounded-full bg-[#8B1E2B] text-[#FAF8F4] font-serif-editorial text-lg flex items-center justify-center transition-transform duration-500 group-hover:scale-110">PM</div>
+                <span class="text-[11px] text-[#5A6577] mt-2.5 uppercase tracking-wider">Foto real pendiente</span>
               </div>
               <div class="p-4">
                 <div class="font-serif-editorial text-base text-[#14213D]">Pilar Meléndez</div>
@@ -448,10 +670,10 @@
     </div>
   </section>
 
-  <!-- Solicitud de Presupuesto (Formulario interactivo en 3 pasos con cajas oscuras y texto claro) -->
+  <!-- Solicitud de Presupuesto (3 pasos con barra animada + cajas oscuras texto claro + RGPD) -->
   <section id="presupuesto" class="py-16 sm:py-24 bg-[#F4F0E8] border-b border-[#E5DFD3]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-10">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal-up">
         <div class="text-xs uppercase tracking-[0.18em] text-[#8B1E2B] font-semibold">Presupuesto sin compromiso</div>
         <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#14213D] mt-2">
           Solicite su presupuesto aquí
@@ -461,12 +683,17 @@
         </p>
       </div>
 
-      <div class="bg-white border border-[#E5DFD3] rounded-lg shadow-sm p-6 sm:p-10">
-        <!-- Indicador de pasos -->
-        <div class="flex items-center justify-between text-xs font-medium text-[#5A6577] pb-6 mb-6 border-b border-[#E5DFD3]">
-          <span id="ind-1" class="text-[#14213D] font-semibold">1. Datos de la comunidad</span>
-          <span id="ind-2">2. Instalaciones y servicios</span>
-          <span id="ind-3">3. Sus datos de contacto</span>
+      <div class="reveal-up bg-white border border-[#E5DFD3] rounded-xl shadow-md p-6 sm:p-10">
+        <!-- Indicador de pasos + barra animada -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs font-medium text-[#5A6577] pb-3">
+            <span id="ind-1" class="text-[#14213D] font-semibold">1. Datos de la comunidad</span>
+            <span id="ind-2">2. Instalaciones y servicios</span>
+            <span id="ind-3">3. Sus datos de contacto</span>
+          </div>
+          <div class="w-full h-1.5 bg-[#E5DFD3] rounded-full overflow-hidden">
+            <div id="stepBar" class="h-full bg-[#8B1E2B] transition-all duration-300" style="width: 33.3%;"></div>
+          </div>
         </div>
 
         <form id="budgetForm" class="space-y-6">
@@ -495,7 +722,7 @@
               </div>
             </div>
             <div class="flex justify-end pt-2">
-              <button type="button" onclick="goStep(2)" class="bg-[#14213D] text-white text-sm font-medium px-6 py-2.5 rounded hover:bg-[#1E325C] transition">
+              <button type="button" onclick="goStep(2)" class="btn-magnetic bg-[#14213D] text-white text-sm font-medium px-6 py-2.5 rounded hover:bg-[#1E325C]">
                 Siguiente paso →
               </button>
             </div>
@@ -546,7 +773,7 @@
             </div>
             <div class="flex justify-between pt-2">
               <button type="button" onclick="goStep(1)" class="border border-[#D4CDBE] text-[#344054] text-sm px-5 py-2.5 rounded hover:bg-[#FAF8F4]">← Anterior</button>
-              <button type="button" onclick="goStep(3)" class="bg-[#14213D] text-white text-sm font-medium px-6 py-2.5 rounded hover:bg-[#1E325C] transition">Siguiente paso →</button>
+              <button type="button" onclick="goStep(3)" class="btn-magnetic bg-[#14213D] text-white text-sm font-medium px-6 py-2.5 rounded hover:bg-[#1E325C]">Siguiente paso →</button>
             </div>
           </div>
 
@@ -562,12 +789,16 @@
                 <input type="text" id="contactoDato" required placeholder="Para enviarle el presupuesto" class="budget-input w-full rounded px-3 py-2.5 text-sm" />
               </div>
             </div>
+            <label class="flex items-start gap-2.5 text-xs text-[#4A5568] cursor-pointer">
+              <input type="checkbox" id="rgpdCheck" required class="mt-0.5 accent-[#8B1E2B]" />
+              <span>He leído y acepto la <button type="button" onclick="openLegal('privacidad')" class="text-[#8B1E2B] underline font-medium">Política de Privacidad</button> para que Tudó-Revilla, S.L. atienda mi solicitud de presupuesto.</span>
+            </label>
             <div class="bg-[#FAF8F4] border border-[#E5DFD3] rounded p-4 text-xs text-[#4A5568]">
               Su solicitud se remitirá directamente a <strong class="text-[#14213D]">tr.davidrevilla@gmail.com</strong>. Sin compromiso ni coste alguno.
             </div>
             <div class="flex justify-between pt-2">
               <button type="button" onclick="goStep(2)" class="border border-[#D4CDBE] text-[#344054] text-sm px-5 py-2.5 rounded hover:bg-[#FAF8F4]">← Anterior</button>
-              <button type="submit" class="bg-[#8B1E2B] text-white text-sm font-medium px-7 py-3 rounded hover:bg-[#721722] transition shadow-sm">
+              <button type="submit" data-cursor="ENVIAR" class="btn-magnetic bg-[#8B1E2B] text-white text-sm font-semibold px-7 py-3 rounded hover:bg-[#721722] shadow-sm">
                 Enviar solicitud de presupuesto
               </button>
             </div>
@@ -582,10 +813,10 @@
     </div>
   </section>
 
-  <!-- Actualidad del Sector (Actualización automática diaria vía noticias.json) -->
+  <!-- Actualidad del Sector (Actualización automática diaria vía noticias.json en GitHub) -->
   <section id="noticias" class="py-16 sm:py-24 bg-[#FAF8F4] border-b border-[#E5DFD3]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
         <div class="max-w-2xl">
           <div class="text-xs uppercase tracking-[0.18em] text-[#8B1E2B] font-semibold">Actualidad del Sector</div>
           <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#14213D] mt-2">
@@ -596,7 +827,6 @@
           </p>
         </div>
 
-        <!-- Filtros geográficos -->
         <div class="flex flex-wrap items-center gap-2" id="newsFilters">
           <button type="button" onclick="filterNews('Todas', this)" class="news-filter-btn bg-[#14213D] text-white text-xs font-semibold px-4 py-2 rounded border border-[#14213D] transition">Todas</button>
           <button type="button" onclick="filterNews('Zaragoza', this)" class="news-filter-btn bg-white text-[#344054] text-xs font-medium px-4 py-2 rounded border border-[#D4CDBE] hover:border-[#14213D] transition">Zaragoza</button>
@@ -617,7 +847,7 @@
   <!-- Apartado de Atención a Clientes y Contacto -->
   <section id="clientes" class="py-16 sm:py-24">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-10">
+      <div class="max-w-2xl mb-10 reveal-up">
         <div class="text-xs uppercase tracking-[0.18em] text-[#8B1E2B] font-semibold">Atención a Clientes</div>
         <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#14213D] mt-2">
           Estamos a su disposición en el centro de Zaragoza.
@@ -628,30 +858,30 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-5 mb-5">
-        <div class="bg-white border border-[#E5DFD3] rounded-lg p-6">
+        <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl p-6" data-cursor="LLAMAR">
           <div class="text-xs uppercase tracking-wider text-[#8B1E2B] font-semibold">Teléfono Fijo</div>
           <a href="tel:976468186" class="block font-serif-editorial text-2xl text-[#14213D] mt-2 hover:text-[#8B1E2B]">976 468 186</a>
           <p class="text-xs text-[#5A6577] mt-2">Atención telefónica en horario de despacho.</p>
         </div>
-        <div class="bg-white border border-[#E5DFD3] rounded-lg p-6">
+        <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl p-6" data-cursor="WHATSAPP">
           <div class="text-xs uppercase tracking-wider text-[#8B1E2B] font-semibold">WhatsApp · Solo mensajes</div>
-          <a href="https://wa.me/34602528422" target="_blank" class="block font-serif-editorial text-2xl text-[#14213D] mt-2 hover:text-[#8B1E2B]">602 528 422</a>
+          <a href="https://wa.me/34602528422" target="_blank" rel="noopener noreferrer" class="block font-serif-editorial text-2xl text-[#14213D] mt-2 hover:text-[#8B1E2B]">602 528 422</a>
           <p class="text-xs text-[#5A6577] mt-2">Línea exclusiva para mensajería WhatsApp (no llamadas).</p>
         </div>
-        <div class="bg-[#FDF9F8] border border-[#D8B4B8] rounded-lg p-6">
+        <div class="tilt-card reveal-up bg-[#FDF9F8] border border-[#D8B4B8] rounded-xl p-6" data-cursor="INCIDENCIA">
           <div class="text-xs uppercase tracking-wider text-[#8B1E2B] font-semibold">Solo Incidencias de Clientes</div>
-          <a href="mailto:incidencias@tudorevilla.es" class="block text-base font-semibold text-[#14213D] mt-2.5 break-all hover:text-[#8B1E2B]">incidencias@tudorevilla.es</a>
+          <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" class="block text-base font-semibold text-[#14213D] mt-2.5 break-all hover:text-[#8B1E2B]">incidencias@tudorevilla.es</a>
           <p class="text-xs text-[#5A6577] mt-2">Canal exclusivo para comunicar averías e incidencias en comunidades administradas.</p>
         </div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-5">
-        <div class="bg-white border border-[#E5DFD3] rounded-lg p-6">
+        <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl p-6">
           <div class="text-xs uppercase tracking-wider text-[#8B1E2B] font-semibold">Correo Electrónico General</div>
           <a href="mailto:tr.tudorevilla@gmail.com" class="block text-base font-semibold text-[#14213D] mt-2 break-all hover:text-[#8B1E2B]">tr.tudorevilla@gmail.com</a>
           <p class="text-xs text-[#5A6577] mt-2">Consultas generales y gestión administrativa del despacho.</p>
         </div>
-        <div class="bg-white border border-[#E5DFD3] rounded-lg p-6">
+        <div class="tilt-card reveal-up bg-white border border-[#E5DFD3] rounded-xl p-6">
           <div class="text-xs uppercase tracking-wider text-[#8B1E2B] font-semibold">Despacho y Horario</div>
           <div class="text-sm font-semibold text-[#14213D] mt-2">Residencial Paraíso, 59-60 (interior) · 50008 Zaragoza</div>
           <p class="text-xs text-[#5A6577] mt-1.5">L–J: 9:00–13:00 y 16:30–19:00 · Viernes: 8:30–14:00</p>
@@ -660,37 +890,500 @@
     </div>
   </section>
 
-  <!-- Pie de página -->
-  <footer class="bg-[#14213D] text-[#CBD5E1] py-10 text-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
+  <!-- Pie de página completo con enlaces legales España -->
+  <footer class="bg-[#0E172C] text-[#CBD5E1] py-12 text-xs border-t border-[#24355B]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
       <div>
-        <div class="font-serif-editorial text-base text-white">TUDÓ-REVILLA, S.L.</div>
-        <div class="mt-1">Administración de Fincas · Residencial Paraíso, 59-60 (interior), 50008 Zaragoza</div>
+        <div class="font-serif-editorial text-lg text-white">TUDÓ-REVILLA, S.L.</div>
+        <p class="mt-2 leading-relaxed text-[#94A3B8]">
+          Administración de Fincas, Peritos Judiciales Tasadores y Gestión de Patrimonio Inmobiliario en Zaragoza.
+        </p>
       </div>
-      <div>www.tudorevilla.com</div>
+      <div>
+        <div class="text-[#D8B884] uppercase tracking-wider font-semibold mb-2">Contacto Directo</div>
+        <div class="space-y-1 text-[#CBD5E1]">
+          <div>Residencial Paraíso, 59-60 (interior) · 50008 Zaragoza</div>
+          <div>Tel. <a href="tel:976468186" class="hover:text-white">976 468 186</a> · Solo WhatsApp: <a href="https://wa.me/34602528422" target="_blank" class="hover:text-white">602 528 422</a></div>
+          <div>Incidencias clientes: <a href="mailto:incidencias@tudorevilla.es" class="text-[#D8B884] hover:underline">incidencias@tudorevilla.es</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="text-[#D8B884] uppercase tracking-wider font-semibold mb-2">Información Legal</div>
+        <div class="flex flex-col items-start gap-1.5">
+          <button type="button" onclick="openLegal('aviso')" class="hover:text-white transition">Aviso Legal (LSSI-CE)</button>
+          <button type="button" onclick="openLegal('privacidad')" class="hover:text-white transition">Política de Privacidad (RGPD)</button>
+          <button type="button" onclick="openLegal('cookies')" class="hover:text-white transition">Política de Cookies</button>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap items-center justify-between gap-4 text-[#94A3B8]">
+      <span>© Tudó-Revilla, S.L. · Todos los derechos reservados</span>
+      <span>www.tudorevilla.com</span>
     </div>
   </footer>
 
-  <!-- Acceso rápido flotante para comunicar incidencias desde cualquier punto -->
-  <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-[#8B1E2B] text-white text-xs font-semibold px-4 py-3 rounded-full shadow-lg hover:bg-[#721722] transition border border-white/20" title="Comunicar incidencia a incidencias@tudorevilla.es">
+  <!-- Acceso rápido flotante (escritorio) para incidencias -->
+  <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" data-cursor="INCIDENCIA" class="hidden lg:inline-flex fixed bottom-5 right-5 z-50 items-center gap-2 bg-[#8B1E2B] text-white text-xs font-semibold px-4 py-3 rounded-full shadow-lg hover:bg-[#721722] transition border border-white/20" title="Comunicar incidencia a incidencias@tudorevilla.es">
     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
     </svg>
     <span>Comunicar incidencia</span>
   </a>
 
+  <!-- Barra fija inferior en móvil (Llamar · Incidencia · Presupuesto) -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-[#0E172C]/95 backdrop-blur border-t border-white/15 grid grid-cols-3 text-center text-[11px] font-semibold text-white">
+    <a href="tel:976468186" class="py-3.5 border-r border-white/10 active:bg-white/10">Llamar</a>
+    <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" class="py-3.5 border-r border-white/10 text-[#D8B884] active:bg-white/10">Incidencia</a>
+    <a href="#presupuesto" class="py-3.5 bg-[#8B1E2B] active:bg-[#721722]">Presupuesto</a>
+  </div>
+
+  <!-- Modal Legal (LSSI-CE / RGPD / Cookies) -->
+  <div id="legalModal" class="hidden fixed inset-0 z-[80] bg-[#0E172C]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-[#E5DFD3] max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-[#E5DFD3]">
+        <h3 id="legalTitle" class="font-serif-editorial text-xl text-[#14213D]"></h3>
+        <button type="button" onclick="closeLegal()" class="text-[#5A6577] hover:text-[#14213D] text-lg font-bold px-2">✕</button>
+      </div>
+      <div id="legalBody" class="mt-4 text-xs sm:text-sm text-[#4A5568] leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
   <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN CENTRAL DE MEDIOS (Lista para enchufar sus fotos/vídeos)
+    // Cuando suba sus fotos o secuencia de frames de vídeo del despacho/equipo,
+    // solo se rellenan aquí y las animaciones los utilizan automáticamente.
+    // =========================================================================
+    const MEDIA_CONFIG = {
+      heroVideoUrl: '',     // Ej: 'assets/despacho-hero.mp4' (se sincroniza con el scroll)
+      heroFrames: [],       // Ej: ['assets/frames/001.jpg', 'assets/frames/002.jpg', ...]
+      officePhotos: [],     // Ej: ['assets/despacho-1.jpg', 'assets/despacho-2.jpg']
+      teamPhotos: {
+        alfredo: '', david: '', pablo: '', sofia: '', israel: '', daniel: '', pilar: ''
+      }
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Cargar fotos del equipo automáticamente si se configuran en MEDIA_CONFIG.teamPhotos
+    Object.entries(MEDIA_CONFIG.teamPhotos).forEach(([key, url]) => {
+      if (!url) return;
+      const slot = document.querySelector(`[data-team-slot="${key}"]`);
+      if (slot) {
+        slot.innerHTML = `<img src="${url}" alt="${key}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />`;
+      }
+    });
+
+    // =========================================================================
+    // 2. HERO CINEMATOGRÁFICO CONTROLADO POR SCROLL (60 FPS CANVAS + LERP)
+    // =========================================================================
+    const heroTheatre = document.querySelector('.hero-theatre');
+    const heroCanvas = document.getElementById('heroCanvas');
+    const heroCtx = heroCanvas.getContext('2d');
+    const heroVideo = document.getElementById('heroVideo');
+    const heroActLabel = document.getElementById('heroActLabel');
+    const heroHeadline = document.getElementById('heroHeadline');
+    const heroSubcopy = document.getElementById('heroSubcopy');
+    const heroPercent = document.getElementById('heroPercent');
+
+    const HERO_ACTS = [
+      {
+        label: '01 / 03 · Administración de Fincas en Zaragoza',
+        title: 'Experiencia, rigor y trato personal al servicio de su comunidad.',
+        sub: 'En Tudó-Revilla, S.L. unimos décadas de trayectoria en Zaragoza con una gestión clara, transparente y honesta desde Residencial Paraíso.'
+      },
+      {
+        label: '02 / 03 · Transparencia y Control Económico',
+        title: 'Cuentas claras al día y optimización real de los gastos comunitarios.',
+        sub: 'Presupuestos comparados, seguimiento riguroso de contratos y respuesta ágil ante cualquier avería o necesidad técnica de su edificio.'
+      },
+      {
+        label: '03 / 03 · Despacho en el Centro de Zaragoza',
+        title: 'Un equipo propio que conoce su finca y atiende a sus vecinos por su nombre.',
+        sub: 'Sociedad constituida en 2005 por David Revilla y Alfredo Tudó, con continuidad garantizada y asesoramiento patrimonial e inmobiliario.'
+      }
+    ];
+
+    let targetProgress = 0;
+    let smoothProgress = 0;
+    let currentAct = -1;
+    let frameImages = [];
+
+    if (MEDIA_CONFIG.heroFrames.length > 0) {
+      frameImages = MEDIA_CONFIG.heroFrames.map(src => {
+        const img = new Image();
+        img.src = src;
+        return img;
+      });
+    } else if (MEDIA_CONFIG.heroVideoUrl) {
+      heroVideo.src = MEDIA_CONFIG.heroVideoUrl;
+      heroVideo.classList.remove('hidden');
+    }
+
+    // Partículas ambientales doradas sutiles
+    const particles = Array.from({ length: 34 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1 + Math.random() * 2.2,
+      vy: 0.00018 + Math.random() * 0.00035,
+      a: 0.15 + Math.random() * 0.35
+    }));
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroCanvas.width = heroCanvas.clientWidth * dpr;
+      heroCanvas.height = heroCanvas.clientHeight * dpr;
+      heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const oc = document.getElementById('officeCanvas');
+      if (oc) {
+        oc.width = oc.clientWidth * dpr;
+        oc.height = oc.clientHeight * dpr;
+        oc.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    function drawHeroScene(p, t) {
+      const w = heroCanvas.clientWidth;
+      const h = heroCanvas.clientHeight;
+      heroCtx.clearRect(0, 0, w, h);
+
+      // Si el usuario subió secuencia de frames reales, pintamos el frame correspondiente al scroll
+      if (frameImages.length > 0) {
+        const idx = Math.min(frameImages.length - 1, Math.floor(p * frameImages.length));
+        const img = frameImages[idx];
+        if (img && img.complete && img.naturalWidth) {
+          const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+          const iw = img.naturalWidth * scale;
+          const ih = img.naturalHeight * scale;
+          heroCtx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
+          return;
+        }
+      }
+
+      // Escena arquitectónica procedural a 60 FPS (Residencial Paraíso al amanecer -> interior -> atardecer)
+      const grad = heroCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#0E172C');
+      grad.addColorStop(0.55, p < 0.5 ? '#162544' : '#1E2C4D');
+      grad.addColorStop(1, p > 0.65 ? '#2B1D28' : '#1B2D4F');
+      heroCtx.fillStyle = grad;
+      heroCtx.fillRect(0, 0, w, h);
+
+      // Haz de luz solar cálida que recorre la escena con el scroll
+      const sunX = w * (0.78 - p * 0.25);
+      const sunY = h * (0.28 + p * 0.22);
+      const rad = heroCtx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(w, h) * 0.55);
+      rad.addColorStop(0, 'rgba(216, 184, 132, 0.26)');
+      rad.addColorStop(0.5, 'rgba(139, 30, 43, 0.08)');
+      rad.addColorStop(1, 'rgba(14, 23, 44, 0)');
+      heroCtx.fillStyle = rad;
+      heroCtx.fillRect(0, 0, w, h);
+
+      // Fachada arquitectónica en perspectiva con zoom suave controlado por scroll
+      heroCtx.save();
+      const zoom = 1 + p * 0.14;
+      heroCtx.translate(w * 0.68, h * 0.54);
+      heroCtx.scale(zoom, zoom);
+      heroCtx.translate(-w * 0.68, -h * 0.54);
+
+      const bx = w * 0.48;
+      const bw = Math.min(w * 0.44, 520);
+      const by = h * 0.12;
+      const bh = h * 0.88;
+
+      heroCtx.strokeStyle = 'rgba(216, 184, 132, 0.24)';
+      heroCtx.lineWidth = 1.2;
+      heroCtx.strokeRect(bx, by, bw, bh);
+
+      // Líneas de forjados y ventanales que se iluminan progresivamente con el scroll
+      const cols = 5;
+      const rows = 6;
+      const cw = (bw - 48) / cols;
+      const rh = (bh - 80) / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const wx = bx + 24 + c * cw + 6;
+          const wy = by + 28 + r * rh + 6;
+          const ww = cw - 12;
+          const wh = rh - 16;
+          const litThreshold = ((r * cols + c) / (rows * cols));
+          const isLit = p > litThreshold * 0.85;
+          heroCtx.fillStyle = isLit
+            ? `rgba(216, 184, 132, ${0.14 + 0.08 * Math.sin(t * 0.002 + r + c)})`
+            : 'rgba(255, 255, 255, 0.035)';
+          heroCtx.fillRect(wx, wy, ww, wh);
+          heroCtx.strokeStyle = 'rgba(216, 184, 132, 0.18)';
+          heroCtx.strokeRect(wx, wy, ww, wh);
+        }
+      }
+      heroCtx.restore();
+
+      // Partículas ambientales doradas
+      particles.forEach(pt => {
+        pt.y -= pt.vy;
+        if (pt.y < 0) pt.y = 1;
+        heroCtx.beginPath();
+        heroCtx.arc(pt.x * w, pt.y * h, pt.r, 0, Math.PI * 2);
+        heroCtx.fillStyle = `rgba(216, 184, 132, ${pt.a})`;
+        heroCtx.fill();
+      });
+    }
+
+    function updateHeroHUD(p) {
+      if (heroPercent) heroPercent.textContent = Math.round(p * 100) + '%';
+      const act = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+      if (act !== currentAct) {
+        currentAct = act;
+        const data = HERO_ACTS[act];
+        heroActLabel.textContent = data.label;
+        heroHeadline.textContent = data.title;
+        heroSubcopy.textContent = data.sub;
+        document.querySelectorAll('.hero-hud-btn').forEach(btn => {
+          const isSel = Number(btn.dataset.act) === act;
+          btn.className = isSel
+            ? 'hero-hud-btn w-full text-left p-2.5 rounded border border-[#D8B884]/60 bg-white/10 transition'
+            : 'hero-hud-btn w-full text-left p-2.5 rounded border border-white/10 hover:bg-white/5 transition';
+        });
+      }
+    }
+
+    function scrollToHeroAct(actIndex) {
+      const rect = heroTheatre.getBoundingClientRect();
+      const topAbs = window.scrollY + rect.top;
+      const maxScroll = Math.max(1, heroTheatre.offsetHeight - window.innerHeight);
+      const frac = actIndex === 0 ? 0.02 : actIndex === 1 ? 0.48 : 0.88;
+      window.scrollTo({ top: topAbs + maxScroll * frac, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 3. ESCENA VIVA DEL DESPACHO (Canvas 60 FPS pausado fuera de pantalla)
+    // =========================================================================
+    const officeCanvas = document.getElementById('officeCanvas');
+    const officeCtx = officeCanvas.getContext('2d');
+    let officeVisible = false;
+    const officeObserver = new IntersectionObserver(entries => {
+      officeVisible = entries[0].isIntersecting;
+    }, { threshold: 0.05 });
+    officeObserver.observe(officeCanvas);
+
+    function drawOfficeScene(t) {
+      const w = officeCanvas.clientWidth;
+      const h = officeCanvas.clientHeight;
+      officeCtx.clearRect(0, 0, w, h);
+
+      const pan = Math.sin(t * 0.0006) * 14;
+      const g = officeCtx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#1B2D4F');
+      g.addColorStop(1, '#101B33');
+      officeCtx.fillStyle = g;
+      officeCtx.fillRect(0, 0, w, h);
+
+      // Luz de ventanal cálida desplazándose suavemente
+      const lx = w * 0.32 + pan * 2.2;
+      const light = officeCtx.createRadialGradient(lx, h * 0.25, 10, lx, h * 0.45, w * 0.6);
+      light.addColorStop(0, 'rgba(216, 184, 132, 0.34)');
+      light.addColorStop(1, 'rgba(20, 33, 61, 0)');
+      officeCtx.fillStyle = light;
+      officeCtx.fillRect(0, 0, w, h);
+
+      // Líneas arquitectónicas minimalistas de sala de juntas
+      officeCtx.strokeStyle = 'rgba(216, 184, 132, 0.28)';
+      officeCtx.lineWidth = 1;
+      for (let i = 0; i < 4; i++) {
+        const x = w * 0.14 + i * (w * 0.22) + pan * 0.5;
+        officeCtx.strokeRect(x, 24, w * 0.16, h * 0.52);
+      }
+      // Mesa de juntas en perspectiva sutil
+      officeCtx.fillStyle = 'rgba(166, 131, 78, 0.22)';
+      officeCtx.beginPath();
+      officeCtx.moveTo(w * 0.18 - pan * 0.3, h * 0.85);
+      officeCtx.lineTo(w * 0.82 - pan * 0.3, h * 0.85);
+      officeCtx.lineTo(w * 0.72 - pan * 0.3, h * 0.62);
+      officeCtx.lineTo(w * 0.28 - pan * 0.3, h * 0.62);
+      officeCtx.closePath();
+      officeCtx.fill();
+      officeCtx.stroke();
+    }
+
+    // =========================================================================
+    // 4. BUCLE PRINCIPAL (60 FPS): Scroll Progress + Hero + Marquee + Office
+    // =========================================================================
+    let lastScrollY = window.scrollY;
+    let marqueeX = 0;
+    let marqueeBoost = 0;
+    const marqueeTrack = document.getElementById('marqueeTrack');
+    const progressEl = document.getElementById('scrollProgress');
+
+    function onScroll() {
+      const sy = window.scrollY;
+      const maxDoc = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressEl.style.width = ((sy / maxDoc) * 100).toFixed(2) + '%';
+
+      const rect = heroTheatre.getBoundingClientRect();
+      const total = Math.max(1, heroTheatre.offsetHeight - window.innerHeight);
+      targetProgress = Math.min(1, Math.max(0, -rect.top / total));
+
+      marqueeBoost = Math.min(6, Math.abs(sy - lastScrollY) * 0.12);
+      lastScrollY = sy;
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    function animate(t) {
+      smoothProgress += (targetProgress - smoothProgress) * 0.1;
+      drawHeroScene(smoothProgress, t);
+      updateHeroHUD(smoothProgress);
+
+      if (MEDIA_CONFIG.heroVideoUrl && heroVideo.readyState >= 2 && heroVideo.duration) {
+        heroVideo.currentTime = smoothProgress * heroVideo.duration;
+      }
+
+      if (officeVisible) {
+        drawOfficeScene(t);
+      }
+
+      if (!reducedMotion && marqueeTrack) {
+        marqueeX -= (0.65 + marqueeBoost);
+        marqueeBoost *= 0.92;
+        const half = marqueeTrack.scrollWidth / 2;
+        if (Math.abs(marqueeX) >= half) marqueeX = 0;
+        marqueeTrack.style.transform = `translate3d(${marqueeX}px, 0, 0)`;
+      }
+
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    // =========================================================================
+    // 5. CURSOR MAGNÉTICO, BOTONES MAGNÉTICOS Y TARJETAS 3D TILT
+    // =========================================================================
+    const cursor = document.getElementById('customCursor');
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
+      let cx = -100, cy = -100, tx = -100, ty = -100;
+      window.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+      (function moveCursor() {
+        cx += (tx - cx) * 0.22;
+        cy += (ty - cy) * 0.22;
+        cursor.style.left = cx + 'px';
+        cursor.style.top = cy + 'px';
+        requestAnimationFrame(moveCursor);
+      })();
+
+      document.querySelectorAll('[data-cursor]').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.textContent = el.dataset.cursor;
+          cursor.classList.add('active-label');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.textContent = '';
+          cursor.classList.remove('active-label');
+        });
+      });
+
+      document.querySelectorAll('.btn-magnetic').forEach(btn => {
+        btn.addEventListener('mousemove', e => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - r.left - r.width / 2) * 0.14;
+          const dy = (e.clientY - r.top - r.height / 2) * 0.18;
+          btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (0.5 - py) * 6;
+          const ry = (px - 0.5) * 6;
+          card.style.setProperty('--mx', (px * 100) + '%');
+          card.style.setProperty('--my', (py * 100) + '%');
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. REVEAL AL HACER SCROLL Y CONTADORES ANIMADOS
+    // =========================================================================
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          entry.target.querySelectorAll('.count-up').forEach(el => {
+            if (el.dataset.done) return;
+            el.dataset.done = '1';
+            const target = Number(el.dataset.target);
+            const start = performance.now();
+            const dur = 1100;
+            (function tick(now) {
+              const p = Math.min(1, (now - start) / dur);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.round(target * eased);
+              if (p < 1) requestAnimationFrame(tick);
+            })(start);
+          });
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal-up').forEach(el => revealObs.observe(el));
+
+    // =========================================================================
+    // 7. EXPLORADOR INTERACTIVO DE GESTIÓN
+    // =========================================================================
+    const PROFILES = {
+      presidente: [
+        { t: 'Respaldo continuo', d: 'Acompañamiento directo en la toma de decisiones, preparación de juntas y redacción de actas sin cargas innecesarias.' },
+        { t: 'Presupuestos comparados', d: 'Solicitamos y comparamos ofertas de industriales de confianza para cada obra o mantenimiento importante.' },
+        { t: 'Control de morosidad', d: 'Seguimiento riguroso de recibos pendientes y asesoramiento legal ante reclamaciones comunitarias.' }
+      ],
+      vecino: [
+        { t: 'Incidencias en un clic', d: 'Canal dedicado incidencias@tudorevilla.es y WhatsApp (solo mensajes) 602 528 422 para dar parte sin esperas.' },
+        { t: 'Cuentas entendibles', d: 'Liquidaciones claras y detalladas para que cada propietario sepa exactamente en qué se invierte cada euro.' },
+        { t: 'Atención presencial', d: 'Despacho abierto en Residencial Paraíso, 59-60 (interior) con trato directo por nuestro equipo propio.' }
+      ],
+      cambio: [
+        { t: 'Transición sin fricciones', d: 'Nos encargamos de recopilar la documentación, contratos y saldos del administrador anterior de forma ordenada.' },
+        { t: 'Auditoría inicial de gastos', d: 'Revisamos seguros, suministros y mantenimientos para detectar ahorros reales desde el primer trimestre.' },
+        { t: 'Propuesta sin compromiso', d: 'Rellene nuestro formulario en 1 minuto y recibirá un presupuesto claro adaptado a las características de su finca.' }
+      ]
+    };
+
+    function switchProfile(key, btn) {
+      document.querySelectorAll('.profile-tab').forEach(b => b.setAttribute('data-active', 'false'));
+      if (btn) btn.setAttribute('data-active', 'true');
+      const items = PROFILES[key] || PROFILES.presidente;
+      document.getElementById('profileContent').innerHTML = items.map(it => `
+        <div class="p-4 rounded-lg bg-[#FAF8F4] border border-[#E5DFD3]">
+          <div class="font-serif-editorial text-base text-[#14213D] font-semibold">${it.t}</div>
+          <p class="text-xs sm:text-sm text-[#4A5568] mt-1.5 leading-relaxed">${it.d}</p>
+        </div>
+      `).join('');
+    }
+    switchProfile('presidente', document.querySelector('.profile-tab'));
+
+    // =========================================================================
+    // 8. FORMULARIO DE PRESUPUESTO EN 3 PASOS
+    // =========================================================================
     function goStep(n) {
       document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('step-' + n).classList.add('active');
+      document.getElementById('stepBar').style.width = (n * 33.33) + '%';
       [1,2,3].forEach(i => {
         const el = document.getElementById('ind-' + i);
         el.className = i === n ? 'text-[#14213D] font-semibold' : 'text-[#5A6577]';
       });
     }
     function selectOpt(btn) {
-      const group = btn.parentElement;
-      group.querySelectorAll('.toggle-btn').forEach(b => b.setAttribute('data-selected', 'false'));
+      btn.parentElement.querySelectorAll('.toggle-btn').forEach(b => b.setAttribute('data-selected', 'false'));
       btn.setAttribute('data-selected', 'true');
     }
     function getToggleVal(field) {
@@ -713,17 +1406,18 @@
       window.location.href = mailto;
     });
 
-    // === ACTUALIDAD DEL SECTOR (Carga automática desde noticias.json) ===
+    // =========================================================================
+    // 9. ACTUALIDAD DEL SECTOR (Carga automática diaria desde GitHub)
+    // =========================================================================
     const NEWS_FEED_URL = 'https://raw.githubusercontent.com/dareceba-creator/tudorevilla-noticias/main/noticias.json';
-
     const FALLBACK_NEWS = [
       {
         ambito: 'Zaragoza',
-        categoria: 'Ayudas y Rehabilitación',
+        categoria: 'Ayudas y Comunidades',
         fecha: 'Actualizado hoy',
         titulo: 'Convocatorias municipales de ayudas para rehabilitación energética y accesibilidad en edificios de Zaragoza',
         resumen: 'Información clave para comunidades de propietarios sobre plazos, requisitos técnicos y subvenciones compatibles para la mejora de fachadas, cubiertas y ascensores.',
-        fuente: 'Ayuntamiento de Zaragoza / Prensa local',
+        fuente: 'Ayuntamiento de Zaragoza',
         url: 'https://www.zaragoza.es'
       },
       {
@@ -732,7 +1426,7 @@
         fecha: 'Actualizado hoy',
         titulo: 'Novedades en inspecciones técnicas y eficiencia energética para comunidades en Aragón',
         resumen: 'Resumen práctico de las obligaciones vigentes en materia de mantenimiento de instalaciones térmicas, contadores individuales y certificados energéticos comunitarios.',
-        fuente: 'BOA / Sector Fincas Aragón',
+        fuente: 'BOA / Aragón',
         url: 'https://www.boa.aragon.es'
       },
       {
@@ -747,16 +1441,15 @@
     ];
 
     let allNews = FALLBACK_NEWS;
-
     function renderNews(scope) {
       const grid = document.getElementById('newsGrid');
       const items = scope === 'Todas' ? allNews : allNews.filter(n => n.ambito === scope);
       if (!items.length) {
-        grid.innerHTML = '<div class="md:col-span-3 bg-white border border-[#E5DFD3] rounded-lg p-8 text-center text-sm text-[#5A6577]">No hay noticias recientes en este ámbito en los últimos días.</div>';
+        grid.innerHTML = '<div class="md:col-span-3 bg-white border border-[#E5DFD3] rounded-xl p-8 text-center text-sm text-[#5A6577]">No hay noticias recientes en este ámbito en los últimos días.</div>';
         return;
       }
       grid.innerHTML = items.slice(0, 6).map(item => `
-        <article class="bg-white border border-[#E5DFD3] rounded-lg p-6 flex flex-col justify-between hover:border-[#14213D]/40 transition shadow-sm">
+        <article class="tilt-card bg-white border border-[#E5DFD3] rounded-xl p-6 flex flex-col justify-between shadow-sm" data-cursor="LEER">
           <div>
             <div class="flex items-center justify-between gap-2 text-[11px] uppercase tracking-wider font-semibold">
               <span class="text-[#8B1E2B]">${item.ambito} · ${item.categoria || 'Sector'}</span>
@@ -772,7 +1465,6 @@
         </article>
       `).join('');
     }
-
     function filterNews(scope, btn) {
       document.querySelectorAll('.news-filter-btn').forEach(b => {
         b.className = 'news-filter-btn bg-white text-[#344054] text-xs font-medium px-4 py-2 rounded border border-[#D4CDBE] hover:border-[#14213D] transition';
@@ -780,27 +1472,52 @@
       btn.className = 'news-filter-btn bg-[#14213D] text-white text-xs font-semibold px-4 py-2 rounded border border-[#14213D] transition';
       renderNews(scope);
     }
-
     async function loadNews() {
-      if (NEWS_FEED_URL) {
-        try {
-          const res = await fetch(NEWS_FEED_URL + '?t=' + Date.now());
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.noticias) && data.noticias.length) {
-              allNews = data.noticias;
-              if (data.actualizado) {
-                document.getElementById('newsUpdated').textContent = 'Última actualización automática: ' + data.actualizado;
-              }
+      try {
+        const res = await fetch(NEWS_FEED_URL + '?t=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.noticias) && data.noticias.length) {
+            allNews = data.noticias;
+            if (data.actualizado) {
+              document.getElementById('newsUpdated').textContent = 'Última actualización automática: ' + data.actualizado;
             }
           }
-        } catch (err) {
-          // Mantiene noticias de respaldo si falla la red
         }
-      }
+      } catch (e) {}
       renderNews('Todas');
     }
     loadNews();
+
+    // =========================================================================
+    // 10. MODALES LEGALES (LSSI-CE · RGPD · COOKIES)
+    // =========================================================================
+    const LEGAL_TEXTS = {
+      aviso: {
+        title: 'Aviso Legal (LSSI-CE)',
+        body: '<p><strong>Titular:</strong> Tudó-Revilla, S.L.</p><p><strong>Domicilio social:</strong> Residencial Paraíso, 59-60 (interior), 50008 Zaragoza, España.</p><p><strong>Contacto:</strong> tr.tudorevilla@gmail.com · Tel. 976 468 186.</p><p>En cumplimiento de la Ley 34/2002 (LSSI-CE), el presente sitio web tiene finalidad informativa sobre los servicios de administración de fincas, peritaciones judiciales y gestión patrimonial prestados por la sociedad.</p>'
+      },
+      privacidad: {
+        title: 'Política de Privacidad (RGPD / LOPD-GDD)',
+        body: '<p><strong>Responsable del tratamiento:</strong> Tudó-Revilla, S.L. (Residencial Paraíso, 59-60, 50008 Zaragoza).</p><p><strong>Finalidad:</strong> Atender las solicitudes de presupuesto de comunidades de propietarios, consultas generales e incidencias comunicadas por los interesados.</p><p><strong>Derechos:</strong> Puede ejercer sus derechos de acceso, rectificación, supresión, oposición y limitación escribiendo a tr.tudorevilla@gmail.com.</p>'
+      },
+      cookies: {
+        title: 'Política de Cookies',
+        body: '<p>Este sitio web utiliza únicamente recursos técnicos estrictamente necesarios para su correcto funcionamiento y visualización. No instala cookies publicitarias ni de seguimiento de terceros con fines comerciales.</p>'
+      }
+    };
+    function openLegal(type) {
+      const item = LEGAL_TEXTS[type];
+      document.getElementById('legalTitle').textContent = item.title;
+      document.getElementById('legalBody').innerHTML = item.body;
+      document.getElementById('legalModal').classList.remove('hidden');
+    }
+    function closeLegal() {
+      document.getElementById('legalModal').classList.add('hidden');
+    }
+    document.getElementById('legalModal').addEventListener('click', e => {
+      if (e.target.id === 'legalModal') closeLegal();
+    });
   </script>
 </body>
 </html>
