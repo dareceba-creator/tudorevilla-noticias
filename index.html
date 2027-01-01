@@ -67,38 +67,25 @@
       transition: width 0.08s linear;
     }
 
-    /* Destello de luz suave que sigue al ratón (sin círculo rojo ni textos) */
+    /* Destello de luz muy sutil que acompaña suavemente al ratón */
     #customCursor {
       position: fixed;
       top: 0;
       left: 0;
-      width: 360px;
-      height: 360px;
+      width: 240px;
+      height: 240px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(216, 184, 132, 0.26) 0%, rgba(216, 184, 132, 0.10) 35%, rgba(216, 184, 132, 0) 70%);
+      background: radial-gradient(circle, rgba(166, 131, 78, 0.085) 0%, rgba(166, 131, 78, 0.03) 40%, rgba(166, 131, 78, 0) 72%);
       pointer-events: none;
       z-index: 65;
       transform: translate(-50%, -50%);
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.4s ease;
       display: none;
-      filter: blur(8px);
+      filter: blur(14px);
     }
     @media (hover: hover) and (pointer: fine) {
       #customCursor { display: block; }
-    }
-
-    /* Teatro de Scroll Cinematográfico (Hero) */
-    .hero-theatre {
-      position: relative;
-      height: 280vh;
-    }
-    .hero-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: hidden;
-      background-color: var(--navy-deep);
     }
 
     /* Botones magnéticos con barrido de brillo */
@@ -268,82 +255,61 @@
     </div>
   </header>
 
-  <!-- HERO CINEMATOGRÁFICO CONTROLADO POR SCROLL (3 ACTOS · 60 FPS CANVAS CON FOTOS REALES) -->
-  <section id="inicio" class="hero-theatre">
-    <div class="hero-sticky flex items-center">
-      <!-- Lienzo animado por scroll con las fotos reales del despacho (o vídeo futuro) -->
-      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full"></canvas>
-      <video id="heroVideo" class="hidden absolute inset-0 w-full h-full object-cover opacity-55" muted playsinline preload="auto"></video>
-      <!-- Veladura cinematográfica para garantizar lectura perfecta -->
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0E172C]/92 via-[#14213D]/76 to-[#14213D]/42 pointer-events-none"></div>
-
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full py-12 grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-8 space-y-6 text-[#FAF8F4]">
-          <div class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#D8B884] font-semibold">
-            <span class="w-8 h-[1px] bg-[#D8B884]"></span>
-            <span id="heroActLabel">01 / 03 · Activos en Zaragoza desde 1976</span>
-          </div>
-
-          <h1 id="heroHeadline" class="font-serif-editorial text-3xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight text-white transition-opacity duration-300">
-            Medio siglo de rigor y trato personal al servicio de su comunidad.
-          </h1>
-
-          <p id="heroSubcopy" class="text-sm sm:text-lg text-[#D8DFEA] leading-relaxed max-w-2xl transition-opacity duration-300">
-            En <strong class="text-white font-semibold">Tudó-Revilla, S.L.</strong> llevamos activos desde <strong class="text-white font-semibold">1976</strong> en Zaragoza, combinando solvencia, transparencia y atención presencial en Residencial Paraíso.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3.5 pt-1">
-            <a href="#presupuesto" data-cursor="PRECIO" class="btn-magnetic inline-flex items-center gap-2 bg-[#8B1E2B] text-white px-6 py-3.5 rounded text-sm font-semibold hover:bg-[#A42535] shadow-lg">
-              Solicite su presupuesto aquí
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="#clientes" data-cursor="CLIENTES" class="btn-magnetic inline-flex items-center gap-2 border border-[#D8B884]/60 text-[#FAF8F4] px-6 py-3.5 rounded text-sm font-medium hover:bg-white/10">
-              Atención a clientes actuales
-            </a>
-          </div>
-
-          <!-- Aviso inmediato para clientes con incidencias -->
-          <div class="bg-[#14213D]/85 backdrop-blur-md border-l-4 border-[#8B1E2B] border-y border-r border-white/15 rounded-r-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 max-w-2xl">
-            <div class="text-xs sm:text-sm text-[#E2E8F0]">
-              <div class="font-semibold text-white">¿Es usted cliente y necesita comunicar una incidencia?</div>
-              <div class="mt-0.5 text-xs text-[#CBD5E1]">Escríbanos directamente indicando su comunidad y el motivo de la incidencia.</div>
-            </div>
-            <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" data-cursor="INCIDENCIA" class="btn-magnetic shrink-0 inline-flex items-center justify-center bg-[#D8B884] text-[#0E172C] text-xs font-bold px-4 py-2.5 rounded hover:bg-[#E7CFA5]">
-              incidencias@tudorevilla.es
-            </a>
-          </div>
+  <!-- PORTADA EDITORIAL LIMPIA (Sin texto sobre foto ni espacios en blanco) -->
+  <section id="inicio" class="bg-[#FAF8F4] border-b border-[#E5DFD3]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#8B1E2B] font-semibold">
+          <span class="w-8 h-[1px] bg-[#8B1E2B]"></span>
+          <span>Activos en Zaragoza desde 1976</span>
         </div>
 
-        <!-- HUD lateral clicable de los 3 actos del scroll -->
-        <div class="hidden lg:flex lg:col-span-4 flex-col items-end justify-center space-y-4">
-          <div class="bg-[#0E172C]/75 backdrop-blur-md border border-white/15 rounded-lg p-5 w-72 space-y-3 text-left">
-            <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-[#D8B884] font-semibold">
-              <span>Recorrido interactivo</span>
-              <span id="heroPercent">0%</span>
-            </div>
-            <button type="button" onclick="scrollToHeroAct(0)" class="hero-hud-btn w-full text-left p-2.5 rounded border border-[#D8B884]/50 bg-white/10 transition" data-act="0">
-              <div class="text-[11px] font-mono text-[#D8B884]">01 · ORIGEN Y SOLVENCIA</div>
-              <div class="text-xs text-white font-medium mt-0.5">Residencial Paraíso, Zaragoza</div>
-            </button>
-            <button type="button" onclick="scrollToHeroAct(1)" class="hero-hud-btn w-full text-left p-2.5 rounded border border-white/10 hover:bg-white/5 transition" data-act="1">
-              <div class="text-[11px] font-mono text-[#94A3B8]">02 · GESTIÓN TRANSPARENTE</div>
-              <div class="text-xs text-[#CBD5E1] font-medium mt-0.5">Cuentas claras y control técnico</div>
-            </button>
-            <button type="button" onclick="scrollToHeroAct(2)" class="hero-hud-btn w-full text-left p-2.5 rounded border border-white/10 hover:bg-white/5 transition" data-act="2">
-              <div class="text-[11px] font-mono text-[#94A3B8]">03 · TRATO PERSONAL</div>
-              <div class="text-xs text-[#CBD5E1] font-medium mt-0.5">Equipo propio en el centro</div>
-            </button>
-            <div class="text-[10px] text-[#94A3B8] pt-1 border-t border-white/10">
-              Deslice hacia abajo para avanzar la escena · Preparado para sus fotos o vídeo del despacho
-            </div>
+        <h1 class="font-serif-editorial text-3xl sm:text-5xl lg:text-[52px] leading-[1.12] tracking-tight text-[#14213D]">
+          Medio siglo de rigor y trato personal al servicio de su comunidad.
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#4A5568] leading-relaxed max-w-2xl">
+          En <strong class="text-[#14213D] font-semibold">Tudó-Revilla, S.L.</strong> llevamos activos desde <strong class="text-[#14213D] font-semibold">1976</strong> en Zaragoza, combinando solvencia, transparencia y atención presencial en Residencial Paraíso.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#presupuesto" class="btn-magnetic inline-flex items-center gap-2 bg-[#8B1E2B] text-white px-6 py-3.5 rounded text-sm font-semibold hover:bg-[#721722] shadow-sm">
+            Solicite su presupuesto aquí
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#clientes" class="btn-magnetic inline-flex items-center gap-2 border border-[#14213D] text-[#14213D] px-6 py-3.5 rounded text-sm font-medium hover:bg-[#14213D] hover:text-white">
+            Atención a clientes actuales
+          </a>
+        </div>
+
+        <!-- Aviso inmediato para clientes con incidencias -->
+        <div class="bg-[#FDF9F8] border-l-4 border-[#8B1E2B] border-y border-r border-y-[#E5DFD3] border-r-[#E5DFD3] rounded-r-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 max-w-2xl">
+          <div class="text-xs sm:text-sm text-[#344054]">
+            <div class="font-semibold text-[#14213D]">¿Es usted cliente y necesita comunicar una incidencia?</div>
+            <div class="mt-0.5 text-xs text-[#5A6577]">Escríbanos directamente indicando su comunidad y el motivo de la incidencia.</div>
           </div>
+          <a href="mailto:incidencias@tudorevilla.es?subject=Comunicaci%C3%B3n%20de%20incidencia%20en%20comunidad" class="btn-magnetic shrink-0 inline-flex items-center justify-center bg-[#14213D] text-[#FAF8F4] text-xs font-semibold px-4 py-2.5 rounded hover:bg-[#8B1E2B]">
+            incidencias@tudorevilla.es
+          </a>
         </div>
       </div>
 
-      <!-- Indicador inferior de scroll -->
-      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#D8B884]/90 pointer-events-none">
-        <span>Deslice para explorar</span>
-        <div class="w-[1px] h-6 bg-gradient-to-b from-[#D8B884] to-transparent"></div>
+      <!-- Fotografía limpia del despacho enmarcada (con transición suave entre fachada y recepción) -->
+      <div class="lg:col-span-5">
+        <div class="bg-white p-2.5 rounded-2xl border border-[#E5DFD3] shadow-lg">
+          <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#EFEAE1] relative">
+            <img id="heroPhotoImg" src="assets/instalaciones/01-fachada-paraiso.jpg" alt="Despacho Tudó-Revilla en Residencial Paraíso, Zaragoza" class="w-full h-full object-cover transition-opacity duration-700" />
+          </div>
+          <div class="px-3 pt-3.5 pb-2 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-[#8B1E2B] font-semibold">Despacho en Zaragoza</div>
+              <div class="font-serif-editorial text-base text-[#14213D]">Residencial Paraíso, 59-60 (interior)</div>
+            </div>
+            <a href="#instalaciones" class="text-xs font-semibold text-[#14213D] hover:text-[#8B1E2B] whitespace-nowrap transition">
+              Ver fotos →
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -462,57 +428,34 @@
     </div>
   </section>
 
-  <!-- NUESTRAS INSTALACIONES (Galería Cinematográfica Interactiva + Lightbox) -->
-  <section id="instalaciones" class="py-16 sm:py-24 bg-[#14213D] text-[#FAF8F4] border-b border-[#24355B]">
+  <!-- NUESTRAS INSTALACIONES (Galería Editorial Luminosa tipo Mosaico Bento + Lightbox) -->
+  <section id="instalaciones" class="py-16 sm:py-24 bg-[#F4F0E8] border-b border-[#E5DFD3]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#D8B884] font-semibold">
-            <span class="w-8 h-[1px] bg-[#D8B884]"></span>
+          <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#8B1E2B] font-semibold">
+            <span class="w-8 h-[1px] bg-[#8B1E2B]"></span>
             Residencial Paraíso, 59-60 (interior) · Zaragoza
           </div>
-          <h2 class="font-serif-editorial text-3xl sm:text-4xl text-white mt-2">
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl text-[#14213D] mt-2">
             Nuestras Instalaciones
           </h2>
-          <p class="text-sm sm:text-base text-[#CBD5E1] mt-2">
-            Un despacho amplio, luminoso y accesible en el centro de Zaragoza, equipado con despachos privados, salas de reuniones y <strong class="text-white">salón propio para juntas de propietarios</strong>.
+          <p class="text-sm sm:text-base text-[#4A5568] mt-2">
+            Un despacho amplio, luminoso y accesible en el centro de Zaragoza, equipado con despachos privados, salas de reuniones y <strong class="text-[#14213D]">salón propio para juntas de propietarios</strong>. Pulse en cualquier fotografía para verla a pantalla completa.
           </p>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="prevFacility()" class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center hover:bg-white/10 transition" aria-label="Foto anterior">←</button>
-          <button type="button" id="facPlayBtn" onclick="toggleFacilityAuto()" class="px-4 h-10 rounded-full border border-[#D8B884]/60 text-[#D8B884] text-xs font-semibold hover:bg-[#D8B884] hover:text-[#0E172C] transition">Pausar</button>
-          <button type="button" onclick="nextFacility()" class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center hover:bg-white/10 transition" aria-label="Foto siguiente">→</button>
+        <!-- Filtros elegantes de estancias -->
+        <div class="flex flex-wrap items-center gap-2" id="facFilters">
+          <button type="button" onclick="filterFacilities('Todas', this)" class="fac-filter-btn bg-[#14213D] text-white text-xs font-semibold px-4 py-2 rounded border border-[#14213D] transition">Todas (7)</button>
+          <button type="button" onclick="filterFacilities('Bienvenida', this)" class="fac-filter-btn bg-white text-[#344054] text-xs font-medium px-4 py-2 rounded border border-[#D4CDBE] hover:border-[#14213D] transition">Acceso y Recepción</button>
+          <button type="button" onclick="filterFacilities('Trabajo', this)" class="fac-filter-btn bg-white text-[#344054] text-xs font-medium px-4 py-2 rounded border border-[#D4CDBE] hover:border-[#14213D] transition">Despacho y Salas</button>
+          <button type="button" onclick="filterFacilities('Juntas', this)" class="fac-filter-btn bg-white text-[#344054] text-xs font-medium px-4 py-2 rounded border border-[#D4CDBE] hover:border-[#14213D] transition">Salón de Juntas</button>
         </div>
       </div>
 
-      <!-- Visor principal cinematográfico -->
-      <div class="reveal-up relative rounded-2xl overflow-hidden border border-white/15 bg-[#0E172C] shadow-2xl">
-        <div class="aspect-[16/10] sm:aspect-[16/9] relative overflow-hidden cursor-pointer group" onclick="openLightbox(currentFacilityIdx)" data-cursor="AMPLIAR">
-          <img id="facMainImg" src="assets/instalaciones/01-fachada-paraiso.jpg" alt="Nuestras instalaciones en Residencial Paraíso" class="w-full h-full object-cover transition-all duration-700 ease-out scale-[1.03]" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0E172C]/90 via-[#0E172C]/20 to-transparent pointer-events-none"></div>
-
-          <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-            <span id="facCounter" class="bg-[#0E172C]/80 backdrop-blur text-[#D8B884] text-xs font-mono px-3 py-1 rounded-full border border-white/15">01 / 07</span>
-            <span class="bg-[#0E172C]/80 backdrop-blur text-white text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-white/15 group-hover:bg-[#8B1E2B] transition">Clic para ampliar ⤢</span>
-          </div>
-
-          <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-8 sm:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div class="max-w-2xl">
-              <div id="facTag" class="text-[11px] uppercase tracking-[0.18em] text-[#D8B884] font-semibold">Acceso Principal</div>
-              <h3 id="facTitle" class="font-serif-editorial text-2xl sm:text-3xl text-white mt-1">Fachada en Residencial Paraíso</h3>
-              <p id="facDesc" class="text-xs sm:text-sm text-[#D8DFEA] mt-1.5 leading-relaxed">Ubicación céntrica y de fácil acceso en Residencial Paraíso, 59-60 (interior), 50008 Zaragoza.</p>
-            </div>
-          </div>
-        </div>
-        <!-- Barra de progreso de diapositiva -->
-        <div class="h-1 bg-white/10 w-full">
-          <div id="facProgressBar" class="h-full bg-[#D8B884] transition-all duration-300" style="width: 14.28%;"></div>
-        </div>
-      </div>
-
-      <!-- Tira de 7 miniaturas interactivas -->
-      <div id="facThumbs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mt-5 reveal-up"></div>
+      <!-- Mosaico Editorial Bento (todas las fotos grandes y limpias, sin texto tapando la imagen) -->
+      <div id="facBentoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 reveal-up"></div>
     </div>
   </section>
 
@@ -1037,42 +980,63 @@
     const FACILITIES = [
       {
         src: 'assets/instalaciones/01-fachada-paraiso.jpg',
+        group: 'Bienvenida',
+        span: 'lg:col-span-7',
+        aspect: 'aspect-[16/10]',
         tag: 'Acceso Principal',
         title: 'Fachada en Residencial Paraíso',
         desc: 'Ubicación céntrica y de fácil acceso en Residencial Paraíso, 59-60 (interior), 50008 Zaragoza.'
       },
       {
         src: 'assets/instalaciones/02-recepcion.jpg',
+        group: 'Bienvenida',
+        span: 'lg:col-span-5',
+        aspect: 'aspect-[16/10] lg:aspect-[4/3]',
         tag: 'Bienvenida',
         title: 'Recepción y Atención Presencial',
         desc: 'Atención directa y personalizada desde el primer momento para vecinos, presidentes y propietarios.'
       },
       {
         src: 'assets/instalaciones/03-sala-espera.jpg',
+        group: 'Bienvenida',
+        span: 'lg:col-span-4',
+        aspect: 'aspect-[4/3]',
         tag: 'Zona de Espera',
         title: 'Sala de Bienvenida',
-        desc: 'Un espacio tranquilo, elegante y acogedor diseñado para recibirle con comodidad antes de su reunión.'
+        desc: 'Un espacio tranquilo, elegante y acogedor diseñado para recibirle con comodidad.'
       },
       {
         src: 'assets/instalaciones/04-zona-trabajo.jpg',
+        group: 'Trabajo',
+        span: 'lg:col-span-4',
+        aspect: 'aspect-[4/3]',
         tag: 'Gestión Diaria',
         title: 'Zona Operativa del Despacho',
-        desc: 'Área de trabajo luminosa donde operan nuestros equipos de administración, contabilidad y atención al cliente.'
+        desc: 'Área luminosa donde operan nuestros equipos de administración, contabilidad y atención al cliente.'
       },
       {
         src: 'assets/instalaciones/05-sala-reuniones.jpg',
+        group: 'Trabajo',
+        span: 'lg:col-span-4',
+        aspect: 'aspect-[4/3]',
         tag: 'Reuniones Privadas',
         title: 'Sala de Reuniones Principal',
-        desc: 'Espacio amplio y confidencial para reuniones con presidentes de comunidad, revisión de cuentas y asesoramiento.'
+        desc: 'Espacio amplio y confidencial para reuniones con presidentes y revisión de cuentas.'
       },
       {
         src: 'assets/instalaciones/06-sala-estudio.jpg',
+        group: 'Trabajo',
+        span: 'lg:col-span-5',
+        aspect: 'aspect-[16/10] lg:aspect-[4/3]',
         tag: 'Análisis y Presupuestos',
         title: 'Sala de Trabajo y Estudio Técnico',
-        desc: 'Sala dedicada a la preparación de presupuestos, comparativas de obras y seguimiento detallado de cada finca.'
+        desc: 'Sala dedicada a la preparación de presupuestos, comparativas de obras y seguimiento de cada finca.'
       },
       {
         src: 'assets/instalaciones/07-salon-juntas.jpg',
+        group: 'Juntas',
+        span: 'lg:col-span-7',
+        aspect: 'aspect-[16/10]',
         tag: 'Juntas de Propietarios',
         title: 'Salón Propio de Juntas',
         desc: 'Amplio salón equipado para celebrar juntas ordinarias y extraordinarias de comunidades con total comodidad.'
@@ -1080,11 +1044,9 @@
     ];
 
     const MEDIA_CONFIG = {
-      heroVideoUrl: '',
-      heroFrames: [
+      heroPhotos: [
         FACILITIES[0].src,
-        FACILITIES[1].src,
-        FACILITIES[6].src
+        FACILITIES[1].src
       ],
       officePhotos: [
         FACILITIES[2].src,
@@ -1107,62 +1069,29 @@
     });
 
     // =========================================================================
-    // 2. HERO CINEMATOGRÁFICO CONTROLADO POR SCROLL (60 FPS · FOTOS REALES)
+    // 2. TRANSICIÓN SUAVE DE LA FOTO ENMARCADA EN PORTADA
     // =========================================================================
-    const heroTheatre = document.querySelector('.hero-theatre');
-    const heroCanvas = document.getElementById('heroCanvas');
-    const heroCtx = heroCanvas.getContext('2d');
-    const heroVideo = document.getElementById('heroVideo');
-    const heroActLabel = document.getElementById('heroActLabel');
-    const heroHeadline = document.getElementById('heroHeadline');
-    const heroSubcopy = document.getElementById('heroSubcopy');
-    const heroPercent = document.getElementById('heroPercent');
+    const heroPhotoImg = document.getElementById('heroPhotoImg');
+    let heroPhotoIdx = 0;
+    if (heroPhotoImg && MEDIA_CONFIG.heroPhotos.length > 1 && !reducedMotion) {
+      setInterval(() => {
+        heroPhotoIdx = (heroPhotoIdx + 1) % MEDIA_CONFIG.heroPhotos.length;
+        heroPhotoImg.style.opacity = '0.35';
+        setTimeout(() => {
+          heroPhotoImg.src = MEDIA_CONFIG.heroPhotos[heroPhotoIdx];
+          heroPhotoImg.style.opacity = '1';
+        }, 320);
+      }, 6500);
+    }
 
-    const HERO_ACTS = [
-      {
-        label: '01 / 03 · Activos en Zaragoza desde 1976',
-        title: 'Medio siglo de rigor y trato personal al servicio de su comunidad.',
-        sub: 'En Tudó-Revilla, S.L. llevamos activos desde 1976 en Zaragoza, combinando solvencia, transparencia y atención presencial en Residencial Paraíso.'
-      },
-      {
-        label: '02 / 03 · Transparencia y Control Económico',
-        title: 'Cuentas claras al día y optimización real de los gastos comunitarios.',
-        sub: 'Presupuestos comparados, seguimiento riguroso de contratos y respuesta ágil ante cualquier avería o necesidad técnica de su edificio.'
-      },
-      {
-        label: '03 / 03 · Instalaciones Propias en el Centro',
-        title: 'Equipo propio y salón de juntas en Residencial Paraíso.',
-        sub: 'Sociedad constituida en 2005 por David Revilla y Alfredo Tudó, con instalaciones propias para juntas y asesoramiento patrimonial e inmobiliario.'
-      }
-    ];
-
-    let targetProgress = 0;
-    let smoothProgress = 0;
-    let currentAct = -1;
-
-    const heroImages = MEDIA_CONFIG.heroFrames.map(src => {
-      const img = new Image();
-      img.src = src;
-      return img;
-    });
+    // =========================================================================
+    // 3. ESCENA VIVA DEL DESPACHO EN HISTORIA (Ken Burns 60 FPS)
+    // =========================================================================
     const officeImages = MEDIA_CONFIG.officePhotos.map(src => {
       const img = new Image();
       img.src = src;
       return img;
     });
-
-    if (MEDIA_CONFIG.heroVideoUrl) {
-      heroVideo.src = MEDIA_CONFIG.heroVideoUrl;
-      heroVideo.classList.remove('hidden');
-    }
-
-    const particles = Array.from({ length: 28 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 1 + Math.random() * 2.0,
-      vy: 0.00018 + Math.random() * 0.00032,
-      a: 0.14 + Math.random() * 0.30
-    }));
 
     function drawCoverImage(ctx, img, w, h, zoom, panX, panY, alpha) {
       if (!img || !img.complete || !img.naturalWidth) return false;
@@ -1172,114 +1101,36 @@
       const scale = baseScale * zoom;
       const iw = img.naturalWidth * scale;
       const ih = img.naturalHeight * scale;
-      const x = (w - iw) / 2 + panX;
-      const y = (h - ih) / 2 + panY;
-      ctx.drawImage(img, x, y, iw, ih);
+      ctx.drawImage(img, (w - iw) / 2 + panX, (h - ih) / 2 + panY, iw, ih);
       ctx.restore();
       return true;
     }
 
-    function resizeCanvases() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      heroCanvas.width = heroCanvas.clientWidth * dpr;
-      heroCanvas.height = heroCanvas.clientHeight * dpr;
-      heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const oc = document.getElementById('officeCanvas');
-      if (oc) {
-        oc.width = oc.clientWidth * dpr;
-        oc.height = oc.clientHeight * dpr;
-        oc.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-    }
-    window.addEventListener('resize', resizeCanvases);
-    resizeCanvases();
-
-    function drawHeroScene(p, t) {
-      const w = heroCanvas.clientWidth;
-      const h = heroCanvas.clientHeight;
-      heroCtx.clearRect(0, 0, w, h);
-      heroCtx.fillStyle = '#0E172C';
-      heroCtx.fillRect(0, 0, w, h);
-
-      // Crossfade suave entre las 3 fotos reales del despacho sincronizado con el scroll
-      const totalSegs = Math.max(1, heroImages.length - 1);
-      const scaled = p * totalSegs;
-      const idxA = Math.min(heroImages.length - 1, Math.floor(scaled));
-      const idxB = Math.min(heroImages.length - 1, idxA + 1);
-      const blend = scaled - idxA;
-
-      const zoomA = 1.04 + blend * 0.08;
-      const panXA = -blend * 18;
-      const drawnA = drawCoverImage(heroCtx, heroImages[idxA], w, h, zoomA, panXA, 0, 1);
-
-      if (idxB !== idxA && blend > 0.01) {
-        const zoomB = 1.02 + (1 - blend) * 0.06;
-        const panXB = (1 - blend) * 18;
-        drawCoverImage(heroCtx, heroImages[idxB], w, h, zoomB, panXB, 0, blend);
-      }
-
-      if (!drawnA) {
-        const grad = heroCtx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#0E172C');
-        grad.addColorStop(1, '#1B2D4F');
-        heroCtx.fillStyle = grad;
-        heroCtx.fillRect(0, 0, w, h);
-      }
-
-      // Partículas ambientales doradas sutiles
-      particles.forEach(pt => {
-        pt.y -= pt.vy;
-        if (pt.y < 0) pt.y = 1;
-        heroCtx.beginPath();
-        heroCtx.arc(pt.x * w, pt.y * h, pt.r, 0, Math.PI * 2);
-        heroCtx.fillStyle = `rgba(216, 184, 132, ${pt.a})`;
-        heroCtx.fill();
-      });
-    }
-
-    function updateHeroHUD(p) {
-      if (heroPercent) heroPercent.textContent = Math.round(p * 100) + '%';
-      const act = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
-      if (act !== currentAct) {
-        currentAct = act;
-        const data = HERO_ACTS[act];
-        heroActLabel.textContent = data.label;
-        heroHeadline.textContent = data.title;
-        heroSubcopy.textContent = data.sub;
-        document.querySelectorAll('.hero-hud-btn').forEach(btn => {
-          const isSel = Number(btn.dataset.act) === act;
-          btn.className = isSel
-            ? 'hero-hud-btn w-full text-left p-2.5 rounded border border-[#D8B884]/60 bg-white/10 transition'
-            : 'hero-hud-btn w-full text-left p-2.5 rounded border border-white/10 hover:bg-white/5 transition';
-        });
-      }
-    }
-
-    function scrollToHeroAct(actIndex) {
-      const rect = heroTheatre.getBoundingClientRect();
-      const topAbs = window.scrollY + rect.top;
-      const maxScroll = Math.max(1, heroTheatre.offsetHeight - window.innerHeight);
-      const frac = actIndex === 0 ? 0.02 : actIndex === 1 ? 0.48 : 0.88;
-      window.scrollTo({ top: topAbs + maxScroll * frac, behavior: 'smooth' });
-    }
-
-    // =========================================================================
-    // 3. ESCENA VIVA DEL DESPACHO (Ken Burns 60 FPS sobre fotos reales)
-    // =========================================================================
     const officeCanvas = document.getElementById('officeCanvas');
-    const officeCtx = officeCanvas.getContext('2d');
+    const officeCtx = officeCanvas ? officeCanvas.getContext('2d') : null;
+    function resizeOfficeCanvas() {
+      if (!officeCanvas || !officeCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      officeCanvas.width = officeCanvas.clientWidth * dpr;
+      officeCanvas.height = officeCanvas.clientHeight * dpr;
+      officeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeOfficeCanvas);
+    resizeOfficeCanvas();
+
     let officeVisible = false;
-    const officeObserver = new IntersectionObserver(entries => {
-      officeVisible = entries[0].isIntersecting;
-    }, { threshold: 0.05 });
-    officeObserver.observe(officeCanvas);
+    if (officeCanvas) {
+      new IntersectionObserver(entries => {
+        officeVisible = entries[0].isIntersecting;
+      }, { threshold: 0.05 }).observe(officeCanvas);
+    }
 
     function drawOfficeScene(t) {
+      if (!officeCanvas || !officeCtx) return;
       const w = officeCanvas.clientWidth;
       const h = officeCanvas.clientHeight;
       officeCtx.clearRect(0, 0, w, h);
-      officeCtx.fillStyle = '#14213D';
+      officeCtx.fillStyle = '#EAE4D9';
       officeCtx.fillRect(0, 0, w, h);
 
       const cycle = 5500;
@@ -1289,66 +1140,57 @@
       const local = pos - idxA;
       const fade = local > 0.78 ? (local - 0.78) / 0.22 : 0;
 
-      drawCoverImage(officeCtx, officeImages[idxA], w, h, 1.03 + local * 0.07, -local * 12, 0, 1);
+      drawCoverImage(officeCtx, officeImages[idxA], w, h, 1.02 + local * 0.06, -local * 10, 0, 1);
       if (fade > 0) {
-        drawCoverImage(officeCtx, officeImages[idxB], w, h, 1.03, 10 * (1 - fade), 0, fade);
+        drawCoverImage(officeCtx, officeImages[idxB], w, h, 1.02, 8 * (1 - fade), 0, fade);
       }
     }
 
     // =========================================================================
-    // 3B. GALERÍA INTERACTIVA "NUESTRAS INSTALACIONES" + LIGHTBOX
+    // 3B. GALERÍA EDITORIAL BENTO "NUESTRAS INSTALACIONES" + LIGHTBOX
     // =========================================================================
-    let currentFacilityIdx = 0;
-    let facilityAuto = true;
-    let facilityTimer = null;
+    function renderFacilities(group) {
+      const grid = document.getElementById('facBentoGrid');
+      if (!grid) return;
+      const list = group === 'Todas'
+        ? FACILITIES.map((f, i) => ({ ...f, idx: i }))
+        : FACILITIES.map((f, i) => ({ ...f, idx: i })).filter(f => f.group === group);
 
-    function renderFacilityThumbs() {
-      const container = document.getElementById('facThumbs');
-      if (!container) return;
-      container.innerHTML = FACILITIES.map((f, i) => `
-        <button type="button" onclick="selectFacility(${i})" class="fac-thumb group relative rounded-lg overflow-hidden border-2 transition text-left ${i === currentFacilityIdx ? 'border-[#D8B884] ring-2 ring-[#D8B884]/40' : 'border-white/15 opacity-75 hover:opacity-100 hover:border-white/40'}">
-          <div class="aspect-[4/3] bg-[#0E172C] overflow-hidden">
-            <img src="${f.src}" alt="${f.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-          </div>
-          <div class="bg-[#0E172C]/90 px-2 py-1.5 text-[10px] font-medium text-[#E2E8F0] truncate">${f.title}</div>
-        </button>
-      `).join('');
+      grid.innerHTML = list.map(f => {
+        const spanClass = group === 'Todas'
+          ? f.span
+          : (list.length === 1 ? 'sm:col-span-2 lg:col-span-12' : list.length === 2 ? 'lg:col-span-6' : 'lg:col-span-4');
+        const aspectClass = group === 'Todas'
+          ? f.aspect
+          : (list.length === 1 ? 'aspect-[16/9]' : 'aspect-[4/3]');
+        return `
+          <article onclick="openLightbox(${f.idx})" class="tilt-card ${spanClass} bg-white border border-[#E5DFD3] rounded-2xl overflow-hidden shadow-sm cursor-pointer group flex flex-col">
+            <div class="${aspectClass} bg-[#EFEAE1] overflow-hidden relative">
+              <img src="${f.src}" alt="${f.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+              <span class="absolute top-3 right-3 bg-white/90 backdrop-blur text-[#14213D] text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition">
+                Ampliar ⤢
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] uppercase tracking-[0.15em] text-[#8B1E2B] font-semibold">${f.tag}</div>
+                <h3 class="font-serif-editorial text-lg sm:text-xl text-[#14213D] mt-1">${f.title}</h3>
+                <p class="text-xs sm:text-sm text-[#4A5568] mt-1.5 leading-relaxed">${f.desc}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    function selectFacility(idx) {
-      currentFacilityIdx = (idx + FACILITIES.length) % FACILITIES.length;
-      const f = FACILITIES[currentFacilityIdx];
-      const img = document.getElementById('facMainImg');
-      if (img) {
-        img.style.opacity = '0.35';
-        img.style.transform = 'scale(1.07)';
-        setTimeout(() => {
-          img.src = f.src;
-          img.alt = f.title;
-          img.style.opacity = '1';
-          img.style.transform = 'scale(1.01)';
-        }, 160);
+    function filterFacilities(group, btn) {
+      document.querySelectorAll('.fac-filter-btn').forEach(b => {
+        b.className = 'fac-filter-btn bg-white text-[#344054] text-xs font-medium px-4 py-2 rounded border border-[#D4CDBE] hover:border-[#14213D] transition';
+      });
+      if (btn) {
+        btn.className = 'fac-filter-btn bg-[#14213D] text-white text-xs font-semibold px-4 py-2 rounded border border-[#14213D] transition';
       }
-      document.getElementById('facCounter').textContent = String(currentFacilityIdx + 1).padStart(2, '0') + ' / ' + String(FACILITIES.length).padStart(2, '0');
-      document.getElementById('facTag').textContent = f.tag;
-      document.getElementById('facTitle').textContent = f.title;
-      document.getElementById('facDesc').textContent = f.desc;
-      document.getElementById('facProgressBar').style.width = (((currentFacilityIdx + 1) / FACILITIES.length) * 100).toFixed(2) + '%';
-      renderFacilityThumbs();
-    }
-
-    function nextFacility() { selectFacility(currentFacilityIdx + 1); }
-    function prevFacility() { selectFacility(currentFacilityIdx - 1); }
-    function startFacilityAuto() {
-      clearInterval(facilityTimer);
-      if (facilityAuto && !reducedMotion) {
-        facilityTimer = setInterval(nextFacility, 5200);
-      }
-    }
-    function toggleFacilityAuto() {
-      facilityAuto = !facilityAuto;
-      document.getElementById('facPlayBtn').textContent = facilityAuto ? 'Pausar' : 'Reproducir';
-      if (facilityAuto) startFacilityAuto(); else clearInterval(facilityTimer);
+      renderFacilities(group);
     }
 
     // Lightbox pantalla completa
@@ -1383,11 +1225,10 @@
       if (e.key === 'ArrowLeft') stepLightbox(-1);
     });
 
-    selectFacility(0);
-    startFacilityAuto();
+    renderFacilities('Todas');
 
     // =========================================================================
-    // 4. BUCLE PRINCIPAL (60 FPS): Scroll Progress + Hero + Marquee + Office
+    // 4. BUCLE PRINCIPAL (60 FPS): Scroll Progress + Marquee + Office
     // =========================================================================
     let lastScrollY = window.scrollY;
     let marqueeX = 0;
@@ -1399,11 +1240,6 @@
       const sy = window.scrollY;
       const maxDoc = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       progressEl.style.width = ((sy / maxDoc) * 100).toFixed(2) + '%';
-
-      const rect = heroTheatre.getBoundingClientRect();
-      const total = Math.max(1, heroTheatre.offsetHeight - window.innerHeight);
-      targetProgress = Math.min(1, Math.max(0, -rect.top / total));
-
       marqueeBoost = Math.min(6, Math.abs(sy - lastScrollY) * 0.12);
       lastScrollY = sy;
     }
@@ -1411,14 +1247,6 @@
     onScroll();
 
     function animate(t) {
-      smoothProgress += (targetProgress - smoothProgress) * 0.1;
-      drawHeroScene(smoothProgress, t);
-      updateHeroHUD(smoothProgress);
-
-      if (MEDIA_CONFIG.heroVideoUrl && heroVideo.readyState >= 2 && heroVideo.duration) {
-        heroVideo.currentTime = smoothProgress * heroVideo.duration;
-      }
-
       if (officeVisible) {
         drawOfficeScene(t);
       }
