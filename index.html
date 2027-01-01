@@ -67,37 +67,25 @@
       transition: width 0.08s linear;
     }
 
-    /* Cursor magnético personalizado (solo escritorio con ratón fino) */
+    /* Destello de luz suave que sigue al ratón (sin círculo rojo ni textos) */
     #customCursor {
       position: fixed;
       top: 0;
       left: 0;
-      width: 14px;
-      height: 14px;
+      width: 360px;
+      height: 360px;
       border-radius: 9999px;
-      background-color: rgba(139, 30, 43, 0.88);
+      background: radial-gradient(circle, rgba(216, 184, 132, 0.26) 0%, rgba(216, 184, 132, 0.10) 35%, rgba(216, 184, 132, 0) 70%);
       pointer-events: none;
-      z-index: 90;
+      z-index: 65;
       transform: translate(-50%, -50%);
-      transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease, opacity 0.2s ease;
+      opacity: 0;
+      transition: opacity 0.35s ease;
       display: none;
-      align-items: center;
-      justify-content: center;
-      color: #FAF8F4;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      box-shadow: 0 6px 20px rgba(20, 33, 61, 0.25);
-    }
-    #customCursor.active-label {
-      width: 78px;
-      height: 78px;
-      background-color: rgba(20, 33, 61, 0.92);
-      border: 1px solid rgba(216, 184, 132, 0.7);
+      filter: blur(8px);
     }
     @media (hover: hover) and (pointer: fine) {
-      #customCursor { display: flex; }
+      #customCursor { display: block; }
     }
 
     /* Teatro de Scroll Cinematográfico (Hero) */
@@ -1448,30 +1436,26 @@
     requestAnimationFrame(animate);
 
     // =========================================================================
-    // 5. CURSOR MAGNÉTICO, BOTONES MAGNÉTICOS Y TARJETAS 3D TILT
+    // 5. DESTELLO DE LUZ DEL RATÓN, BOTONES MAGNÉTICOS Y TARJETAS 3D TILT
     // =========================================================================
     const cursor = document.getElementById('customCursor');
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
-      let cx = -100, cy = -100, tx = -100, ty = -100;
-      window.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+      let cx = -300, cy = -300, tx = -300, ty = -300;
+      window.addEventListener('mousemove', e => {
+        tx = e.clientX;
+        ty = e.clientY;
+        cursor.style.opacity = '1';
+      });
+      document.addEventListener('mouseleave', () => {
+        cursor.style.opacity = '0';
+      });
       (function moveCursor() {
-        cx += (tx - cx) * 0.22;
-        cy += (ty - cy) * 0.22;
+        cx += (tx - cx) * 0.16;
+        cy += (ty - cy) * 0.16;
         cursor.style.left = cx + 'px';
         cursor.style.top = cy + 'px';
         requestAnimationFrame(moveCursor);
       })();
-
-      document.querySelectorAll('[data-cursor]').forEach(el => {
-        el.addEventListener('mouseenter', () => {
-          cursor.textContent = el.dataset.cursor;
-          cursor.classList.add('active-label');
-        });
-        el.addEventListener('mouseleave', () => {
-          cursor.textContent = '';
-          cursor.classList.remove('active-label');
-        });
-      });
 
       document.querySelectorAll('.btn-magnetic').forEach(btn => {
         btn.addEventListener('mousemove', e => {
